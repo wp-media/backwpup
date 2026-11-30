@@ -3,9 +3,9 @@
 Contributors: backwpup, wp_rocket, imagify, nullbyte, cocreation, danielhuesken, wido
 Tags: backup, restore, cloud backup, database backup, wordpress backup
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.7.8
+Stable tag: 5.7.9
 License: GPLv2+
 
 Back up, restore, and protect your WordPress website with automated backups, cloud storage, one-click recovery, and AI-assisted backup management.
@@ -180,6 +180,15 @@ BackWPup is designed to run across a wide range of WordPress hosting environment
 
 
 == Changelog ==
+= 5.7.9 =
+Release date: November 30, 2026
+
+* Enhancement: Hardened protection of the backup/log folders against direct access and added a filter to move the log folder outside the web root.
+* Security fix: Restricted the email destination's sendmail command to an allow-list of known mail programs.
+* Security fix: Restricted backup downloads to the backups listed for the requesting job.
+* Security fix: Stopped caching the WordPress user authentication cookie in the database.
+* Security fix: Fixed a restore-process vulnerability (CVE-2026-119633).
+
 = 5.7.8 =
 Release date: October 14, 2026
 
