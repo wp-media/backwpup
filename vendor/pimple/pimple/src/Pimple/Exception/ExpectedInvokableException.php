@@ -26,7 +26,7 @@
 
 namespace Pimple\Exception;
 
-use Psr\Container\ContainerExceptionInterface;
+use WPMedia\BackWPup\Dependencies\Psr\Container\ContainerExceptionInterface;
 
 /**
  * A closure or invokable object was expected.

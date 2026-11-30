@@ -27,7 +27,7 @@
 namespace Pimple\Psr11;
 
 use Pimple\Container as PimpleContainer;
-use Psr\Container\ContainerInterface;
+use WPMedia\BackWPup\Dependencies\Psr\Container\ContainerInterface;
 
 /**
  * PSR-11 compliant wrapper.

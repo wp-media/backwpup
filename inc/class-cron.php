@@ -8,6 +8,11 @@ use function Inpsyde\BackWPup\Infrastructure\Restore\maybe_cleanup_abandoned_res
 class BackWPup_Cron {
 
 	/**
+	 * Lifetime of the session minted for a loopback request, in seconds.
+	 */
+	private const LOOPBACK_SESSION_LIFETIME = 900; // Fifteen minutes, so a loopback stalled in a busy PHP queue still arrives logged in.
+
+	/**
 	 * Run a cron task.
 	 *
 	 * @param string $arg Cron argument.
@@ -729,8 +734,8 @@ class BackWPup_Cron {
 	 * @return array Filtered cron request data.
 	 */
 	public static function authenticate_cron_request( array $cron_request ): array {
-		// BackWPup's own get_jobrun_url() already set cookies – don't duplicate.
-		if ( ! empty( $cron_request['args']['cookies'] ) ) {
+		// BackWPup's own get_jobrun_url() requests, or cookies already set: don't add any.
+		if ( ! empty( $cron_request['backwpup'] ) || ! empty( $cron_request['args']['cookies'] ) ) {
 			return $cron_request;
 		}
 
@@ -746,38 +751,88 @@ class BackWPup_Cron {
 			return $cron_request;
 		}
 
-		$transient_key = 'backwpup_cookies_' . (int) $authentication['user_id'];
-		$cookies       = get_site_transient( $transient_key );
-		// Strict false check: empty array is a valid cached value (invalid user).
-		if ( false === $cookies || ! is_array( $cookies ) ) {
-			$cookies = [];
-			$user_id = (int) $authentication['user_id'];
-			$user    = get_userdata( $user_id );
-			if ( ! empty( $user ) && $user->exists() ) {
-				$expiration                  = time() + ( 2 * DAY_IN_SECONDS );
-				$manager                     = WP_Session_Tokens::get_instance( $user_id );
-				$token                       = $manager->create( $expiration );
-				$cookies[ LOGGED_IN_COOKIE ] = wp_generate_auth_cookie(
-					$user_id,
-					$expiration,
-					'logged_in',
-					$token
-				);
-			}
-			set_site_transient( $transient_key, $cookies, 2 * DAY_IN_SECONDS );
-		}
-
-		if ( ! empty( $cookies ) ) {
-			foreach ( $cookies as $name => $value ) {
-				$cron_request['args']['cookies'][] = new WP_Http_Cookie(
-					[
-						'name'  => $name,
-						'value' => $value,
-					]
-				);
-			}
+		foreach ( self::loopback_auth_cookies( (int) $authentication['user_id'] ) as $name => $value ) {
+			$cron_request['args']['cookies'][] = new WP_Http_Cookie(
+				[
+					'name'  => $name,
+					'value' => $value,
+				]
+			);
 		}
 
 		return $cron_request;
+	}
+
+	/**
+	 * Mints the auth cookie a loopback request needs to arrive as the configured user.
+	 *
+	 * Never stored: it holds a raw session token, and stored rows end up in database backups.
+	 *
+	 * @param int $user_id The user configured for the "WordPress user" authentication.
+	 *
+	 * @return array<string, string> Cookie values by name, empty for an unknown user.
+	 */
+	public static function loopback_auth_cookies( int $user_id ): array {
+		$user = get_userdata( $user_id );
+		if ( empty( $user ) || ! $user->exists() ) {
+			return [];
+		}
+
+		$expiration = time() + self::LOOPBACK_SESSION_LIFETIME;
+		$token      = WP_Session_Tokens::get_instance( $user_id )->create( $expiration );
+
+		return [ LOGGED_IN_COOKIE => wp_generate_auth_cookie( $user_id, $expiration, 'logged_in', $token ) ];
+	}
+
+	/**
+	 * Deletes the auth cookies older versions cached in site transients, and ends their sessions.
+	 *
+	 * Ending the session is what makes the copies in backups already taken stop working.
+	 *
+	 * @return void
+	 */
+	public static function purge_cached_auth_cookies(): void {
+		global $wpdb;
+
+		[ $table, $name, $value ] = is_multisite()
+			? [ $wpdb->sitemeta, 'meta_key', 'meta_value' ]
+			: [ $wpdb->options, 'option_name', 'option_value' ];
+		// Matches the value and timeout rows, on every network.
+		$like = '%' . $wpdb->esc_like( 'transient' ) . '%' . $wpdb->esc_like( 'backwpup_cookies_' ) . '%';
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT {$name} AS name, {$value} AS value FROM {$table} WHERE {$name} LIKE %s", $like ) );
+		foreach ( (array) $rows as $row ) {
+			self::end_cached_auth_session( (int) substr( (string) strrchr( $row->name, '_' ), 1 ), maybe_unserialize( $row->value ) );
+		}
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE {$name} LIKE %s", $like ) );
+		// phpcs:enable
+
+		// With a persistent object cache the transient is not in the table.
+		$authentication = get_site_option( 'backwpup_cfg_authentication', [] );
+		$user_id        = (int) ( $authentication['user_id'] ?? 0 );
+		if ( $user_id ) {
+			self::end_cached_auth_session( $user_id, get_site_transient( 'backwpup_cookies_' . $user_id ) );
+			delete_site_transient( 'backwpup_cookies_' . $user_id );
+		}
+	}
+
+	/**
+	 * Destroys the session a cached auth cookie belongs to.
+	 *
+	 * @param int   $user_id The user the cookie was minted for.
+	 * @param mixed $cookies The cached value, cookie values by name.
+	 *
+	 * @return void
+	 */
+	private static function end_cached_auth_session( int $user_id, $cookies ): void {
+		if ( ! $user_id || ! is_array( $cookies ) || empty( $cookies[ LOGGED_IN_COOKIE ] ) ) {
+			return;
+		}
+
+		$parts = wp_parse_auth_cookie( $cookies[ LOGGED_IN_COOKIE ], 'logged_in' );
+		if ( ! empty( $parts['token'] ) ) {
+			WP_Session_Tokens::get_instance( $user_id )->destroy( $parts['token'] );
+		}
 	}
 }

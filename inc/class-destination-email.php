@@ -9,6 +9,7 @@
 
 use Inpsyde\BackWPupShared\File\MimeTypeExtractor;
 use PHPMailer\PHPMailer\PHPMailer;
+use WPMedia\BackWPup\Common\SendmailCommand;
 
 class BackWPup_Destination_Email extends BackWPup_Destinations {
 
@@ -98,8 +99,15 @@ class BackWPup_Destination_Email extends BackWPup_Destinations {
 			BackWPup_Option::update( $jobid, 'emailaddress', isset( $_POST['emailaddress'] ) ? implode( ', ', $this->get_email_array( $_POST['emailaddress'] ) ) : '' ); // phpcs:ignore WordPress.Security
 			BackWPup_Option::update( $jobid, 'emailefilesize', ! empty( $_POST['emailefilesize'] ) ? absint( $_POST['emailefilesize'] ) : 0 );  // phpcs:ignore WordPress.Security
 			BackWPup_Option::update( $jobid, 'emailsndemail', sanitize_email( $_POST['emailsndemail'] ) );  // phpcs:ignore WordPress.Security
-			BackWPup_Option::update( $jobid, 'emailmethod', ( '' === $_POST['emailmethod'] || 'mail' === $_POST['emailmethod'] || 'sendmail' === $_POST['emailmethod'] || 'smtp' === $_POST['emailmethod'] ) ? $_POST['emailmethod'] : '' );
-			BackWPup_Option::update( $jobid, 'emailsendmail', sanitize_text_field( $_POST['emailsendmail'] ) );
+			$emailmethod   = ( '' === $_POST['emailmethod'] || 'mail' === $_POST['emailmethod'] || 'sendmail' === $_POST['emailmethod'] || 'smtp' === $_POST['emailmethod'] ) ? $_POST['emailmethod'] : '';
+			$emailsendmail = sanitize_text_field( $_POST['emailsendmail'] );
+			// Method and command are stored together or not at all, so a rejected command never runs with a stale one.
+			if ( ! $this->is_sendmail_allowed( $emailmethod, $emailsendmail ) ) {
+				BackWPup_Admin::message( $this->sendmail_error(), true );
+			} else {
+				BackWPup_Option::update( $jobid, 'emailmethod', $emailmethod );
+				BackWPup_Option::update( $jobid, 'emailsendmail', $emailsendmail );
+			}
 			BackWPup_Option::update( $jobid, 'emailsndemailname', sanitize_text_field( $_POST['emailsndemailname'] ) );
 			BackWPup_Option::update( $jobid, 'emailhost', sanitize_text_field( $_POST['emailhost'] ) );
 			BackWPup_Option::update( $jobid, 'emailhostport', absint( $_POST['emailhostport'] ) );
@@ -146,6 +154,15 @@ class BackWPup_Destination_Email extends BackWPup_Destinations {
 		),
 			E_USER_NOTICE
 			);
+
+		// Checked again here: values saved before the allow-list, or written to the DB directly.
+		if ( ! $this->is_sendmail_allowed( $job_object->job['emailmethod'], $job_object->job['emailsendmail'] ) ) {
+			$job_object->log( $this->sendmail_error(), E_USER_ERROR );
+			// A config error, retrying the step cannot fix it.
+			$job_object->substeps_done = 1;
+
+			return true;
+		}
 
 		// Get mail settings.
 		$emailmethod   = 'mail';
@@ -209,10 +226,6 @@ class BackWPup_Destination_Email extends BackWPup_Destinations {
 					$transport->setEncryption( 'tls' );
 				}
 			} elseif ( 'sendmail' === $emailmethod ) {
-				// Verify command.
-				if ( preg_match( '/^[a-zA-Z0-9-_.\/\\\'" ]+$/', $emailsendmail ) === 0 ) {
-					$job_object->log( 'The sendmail command has invalid characters.', E_USER_ERROR );
-				}
 				$transport = Swift_SendmailTransport::newInstance( $emailsendmail );
 			} else {
 				$job_object->need_free_memory( $job_object->backup_filesize * 8 );
@@ -339,12 +352,17 @@ class BackWPup_Destination_Email extends BackWPup_Destinations {
 			}
 		} else {
 			$emailmethod   = sanitize_text_field( $emailmethod_raw );
-			$emailsendmail = isset( $post['emailsendmail'] ) ? sanitize_email( $post['emailsendmail'] ) : '';
+			$emailsendmail = isset( $post['emailsendmail'] ) ? sanitize_text_field( $post['emailsendmail'] ) : '';
 			$emailhost     = isset( $post['emailhost'] ) ? sanitize_text_field( $post['emailhost'] ) : '';
 			$emailhostport = isset( $post['emailhostport'] ) ? absint( $post['emailhostport'] ) : 0;
 			$emailsecure   = isset( $post['emailsecure'] ) ? sanitize_text_field( $post['emailsecure'] ) : '';
 			$emailuser     = isset( $post['emailuser'] ) ? sanitize_text_field( $post['emailuser'] ) : '';
 			$emailpass     = isset( $post['emailpass'] ) ? BackWPup_Encryption::decrypt( sanitize_text_field( $post['emailpass'] ) ) : '';
+
+			if ( ! $this->is_sendmail_allowed( $emailmethod, $emailsendmail ) ) {
+				echo '<span id="emailsendtext" class="bwu-message-error">' . esc_html( $this->sendmail_error() ) . '</span>';
+				exit();
+			}
 		}
 
 		// Generate mail with Swift Mailer.
@@ -399,6 +417,35 @@ class BackWPup_Destination_Email extends BackWPup_Destinations {
 		}
 
 		exit();
+	}
+
+	/**
+	 * Tells whether the job's own mail settings are safe to run.
+	 *
+	 * Only a command set in the job is checked: without a job method, the command
+	 * comes from PHPMailer or php.ini, which is server configuration.
+	 *
+	 * @param mixed $emailmethod   Mail method set in the job.
+	 * @param mixed $emailsendmail Sendmail command set in the job.
+	 *
+	 * @return bool
+	 */
+	private function is_sendmail_allowed( $emailmethod, $emailsendmail ): bool {
+		return 'sendmail' !== $emailmethod || SendmailCommand::is_allowed( (string) $emailsendmail );
+	}
+
+	/**
+	 * Error shown when a sendmail command is rejected, naming what is allowed.
+	 *
+	 * @return string
+	 */
+	private function sendmail_error(): string {
+		return sprintf(
+			// translators: %1$s = allowed programs, %2$s = allowed options.
+			__( 'The sendmail command is not allowed. Use the absolute path of one of these programs: %1$s. Allowed options: %2$s, -f followed by the sender address, and -a followed by the account name for msmtp. The command needs -t or -bs, and the program and its folder must be system files the PHP user can neither own nor write (owned by root when that user is unknown).', 'backwpup' ),
+			implode( ', ', SendmailCommand::PROGRAMS ),
+			implode( ' ', SendmailCommand::FLAGS )
+		);
 	}
 
 	/**

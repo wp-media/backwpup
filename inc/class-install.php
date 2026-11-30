@@ -59,6 +59,9 @@ class BackWPup_Install {
 
 		delete_site_option( 'backwpup_cfg_jobziparchivemethod' );
 
+		// Auth cookies cached by older versions hold a live session token: drop them and end the sessions.
+		BackWPup_Cron::purge_cached_auth_cookies();
+
 		// Create new options.
 		if ( is_multisite() ) {
 			add_site_option( 'backwpup_jobs', [] );

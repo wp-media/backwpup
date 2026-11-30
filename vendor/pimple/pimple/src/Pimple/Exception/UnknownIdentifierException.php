@@ -26,7 +26,7 @@
 
 namespace Pimple\Exception;
 
-use Psr\Container\NotFoundExceptionInterface;
+use WPMedia\BackWPup\Dependencies\Psr\Container\NotFoundExceptionInterface;
 
 /**
  * The identifier of a valid service or parameter was expected.

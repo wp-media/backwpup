@@ -527,7 +527,8 @@ class BackWPup_Page_Settings {
 			$new_options['backwpup_cfg_jobrunauthkey'] = preg_replace( '/[^a-zA-Z0-9]/', '', trim( (string) sanitize_text_field( wp_unslash( $_POST['jobrunauthkey'] ) ) ) );
 		}
 
-		if ( isset( $_POST['logfolder'] ) ) {
+		// While a filter sets the folder the form shows the filtered value: storing it would override the setting.
+		if ( isset( $_POST['logfolder'] ) && ! has_filter( 'backwpup_log_folder' ) ) {
 			try {
 				$new_options['backwpup_cfg_logfolder'] = trailingslashit(
 					BackWPup_File::normalize_path( BackWPup_Path_Fixer::slashify( sanitize_text_field( wp_unslash( $_POST['logfolder'] ) ) ) )

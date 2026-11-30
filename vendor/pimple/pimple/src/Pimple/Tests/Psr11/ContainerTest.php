@@ -46,7 +46,7 @@ class ContainerTest extends TestCase
 
     public function testGetThrowsExceptionIfServiceIsNotFound()
     {
-        $this->expectException(\Psr\Container\NotFoundExceptionInterface::class);
+        $this->expectException(\WPMedia\BackWPup\Dependencies\Psr\Container\NotFoundExceptionInterface::class);
         $this->expectExceptionMessage('Identifier "service" is not defined.');
 
         $pimple = new Container();

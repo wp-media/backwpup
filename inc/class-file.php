@@ -28,6 +28,13 @@ class BackWPup_File {
 	public const INDEX_FILE = 'index.php';
 
 	/**
+	 * Static index file name.
+	 *
+	 * @var string
+	 */
+	public const INDEX_HTML_FILE = 'index.html';
+
+	/**
 	 * Backup-exclusion marker written by write_do_not_backup_file().
 	 *
 	 * @var string
@@ -51,6 +58,7 @@ class BackWPup_File {
 			self::HTACCESS_FILE,
 			self::WEB_CONFIG_FILE,
 			self::INDEX_FILE,
+			self::INDEX_HTML_FILE,
 			self::DO_NOT_BACKUP_FILE,
 		];
 	}
@@ -230,6 +238,13 @@ class BackWPup_File {
 			$parent_folder = dirname( $parent_folder );
 		}
 
+		/**
+		 * Filter whether BackWPup will protect the folders.
+		 *
+		 * @param bool $protect_folders Whether the folder will be protect or not.
+		 */
+		$protect_folders = wpm_apply_filters_typed( 'boolean', 'backwpup_protect_folders', true );
+
 		// Process each child folder separately.
 		foreach ( $folders_to_process as $child_folder ) {
 			if ( ! is_dir( $child_folder ) && ! wp_mkdir_p( $child_folder ) ) {
@@ -250,12 +265,6 @@ class BackWPup_File {
 			}
 
 			// Create files for securing folder.
-			/**
-			 * Filter whether BackWPup will protect the folders.
-			 *
-			 * @param bool $protect_folders Whether the folder will be protect or not.
-			 */
-			$protect_folders = wpm_apply_filters_typed( 'boolean', 'backwpup_protect_folders', true );
 			if ( $protect_folders ) {
 				self::protect_folder( $child_folder ); // phpcs:ignore
 			}
@@ -263,6 +272,20 @@ class BackWPup_File {
 			// Create do not backup file for this folder.
 			if ( $donotbackup ) {
 				self::write_do_not_backup_file( $child_folder );
+			}
+		}
+
+		// Parents that already existed, e.g. on sites upgraded from older versions, stay protected too.
+		// Bounded to uploads/backwpup so a custom folder elsewhere never writes into foreign parents.
+		$upload_dir = wp_upload_dir( null, false, true );
+		$base       = trailingslashit( BackWPup_Path_Fixer::slashify( $upload_dir['basedir'] ) ) . 'backwpup';
+		if ( $protect_folders && 0 === strpos( $folder, $base . '/' ) ) {
+			$dir = $parent_folder;
+			while ( $base === $dir || 0 === strpos( $dir, $base . '/' ) ) {
+				if ( is_writable( $dir ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
+					self::protect_folder( $dir );
+				}
+				$dir = dirname( $dir );
 			}
 		}
 
@@ -339,6 +362,12 @@ class BackWPup_File {
 	 * @return void
 	 */
 	private static function protect_folder( string $folder ): void {
+		// A static index blocks directory listings even where PHP or .htaccess is not honoured.
+		if ( ! file_exists( $folder . '/' . self::INDEX_HTML_FILE ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writing small protection files in-place.
+			file_put_contents( $folder . '/' . self::INDEX_HTML_FILE, '' );
+		}
+
 		$server_software = '';
 		if ( isset( $_SERVER['SERVER_SOFTWARE'] ) ) {
 			$server_software = sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) );

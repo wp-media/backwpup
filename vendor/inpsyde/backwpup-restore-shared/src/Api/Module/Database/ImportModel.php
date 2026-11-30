@@ -348,6 +348,9 @@ final class ImportModel implements ImportInterface
         );
         /** @var array<string, string> $matchesLong */
         $matchesLong = [];
+        // TODO: this boundary check only inspects one preceding byte for an escaped quote, so a
+        // value ending in an escaped backslash isn't recognised as the literal's real end.
+        // Tracked as a follow-up, separate from the fix above.
         $matchLongString = !$matchNonString && !$matchShortString && preg_match(
             '/(?<value>([\'"]).+?[^\\\]\2)(?=,\s*|\))(?<remaining>.+)/sA',
             $query,
@@ -409,48 +412,154 @@ final class ImportModel implements ImportInterface
             $esc_new_url = $database->escape($this->registry->new_url);
         }
 
-        // Fix serialized data first
-        // It should be preceded by either ' or " (beginning of value in DB),
-        // ; (from end of previous serialized value),
-        // or { (from beginning of serialized array).
-        // It should consist of: s:<length>:\"<value>\";
-        // It should be followed by ' or " (end of value in DB),
-        // } (end of serialized array),
-        // or character denoting beginning of another serialized value.
-        preg_match_all(
-            '/(?<=[\'";{])(?<serialized>s:(?<length>\d+):\\\"(?<value>.+?)\\\";)'
-            . '(?=\'|"|\}|[sidbaO]:)/',
-            $value,
-            $matches,
-            PREG_SET_ORDER
-        );
+        $escQuote = '\\"';
 
-        foreach ($matches as $match) {
-            // Only replace if the old URL is contained within the value
-            if (strpos($match['value'], $esc_old_url) === false) {
+        // Pure optimisation: with no `s:` anywhere, the walker below would produce exactly one
+        // flushed span covering the whole value, so skip straight to that.
+        if (strpos($value, 's:') === false) {
+            $value = str_replace($esc_old_url, $esc_new_url, $value, $count);
+            $this->replacements += $count;
+
+            return $value;
+        }
+
+        // Rewrite old->new URL everywhere, but never grow/shrink a serialized string's body
+        // without recomputing its declared `s:<length>:"...";` length to match. Every byte span
+        // that is NOT the body of a segment we actually validated (including look-alikes that
+        // fail validation) is a "plain span" and always gets str_replace'd when flushed, so no
+        // legitimate URL occurrence can ever be silently skipped.
+        $result = '';
+        $plainStart = 0;
+        $searchFrom = 0;
+
+        $candidate = strpos($value, 's:', $searchFrom);
+        while ($candidate !== false) {
+            $segment = $this->matchSerializedString($value, $candidate, $escQuote);
+
+            if ($segment === null) {
+                // Not a genuine serialized-string segment here; its bytes stay in the pending
+                // plain span and will be str_replace'd together with it once flushed.
+                $searchFrom = $candidate + 1;
+                $candidate = strpos($value, 's:', $searchFrom);
+
                 continue;
             }
 
-            $replaced = str_replace($esc_old_url, $esc_new_url, $match['value'], $count);
-            $urlLengthDiff = \strlen($this->registry->new_url) - \strlen($this->registry->old_url);
-            $length = (int) $match['length'] + $urlLengthDiff * $count;
-            $value = str_replace(
-                $match['serialized'],
-                "s:{$length}:\\\"{$replaced}\\\";",
-                $value
-            );
+            [$body, $declaredLength, $consumedLength] = $segment;
+
+            $plainText = substr($value, $plainStart, $candidate - $plainStart);
+            $result .= str_replace($esc_old_url, $esc_new_url, $plainText, $count);
             $this->replacements += $count;
+
+            // The body may itself be (or contain) genuine serialized PHP data, e.g. a
+            // serialized array stored inside a string column, so recurse instead of a flat
+            // str_replace: that keeps any nested declared length in sync too.
+            $newBody = $this->replaceValue($body, $database);
+            $newDeclaredLength = $declaredLength
+                + $this->rawByteLength($newBody, $escQuote)
+                - $this->rawByteLength($body, $escQuote);
+            $result .= "s:{$newDeclaredLength}:{$escQuote}{$newBody}{$escQuote};";
+
+            $searchFrom = $plainStart = $candidate + $consumedLength;
+            $candidate = strpos($value, 's:', $searchFrom);
         }
 
-        $value = str_replace(
-            $esc_old_url,
-            $esc_new_url,
-            $value,
-            $count
-        );
+        $plainText = substr($value, $plainStart);
+        $result .= str_replace($esc_old_url, $esc_new_url, $plainText, $count);
         $this->replacements += $count;
 
-        return $value;
+        return $result;
+    }
+
+    /**
+     * Try to parse a serialized string `s:<length>:"<raw bytes>";` at an exact position,
+     * honoring the declared length rather than searching for a closing quote.
+     *
+     * @return array{0: string, 1: int, 2: int}|null [body, declaredLength, consumedLength]
+     */
+    private function matchSerializedString(string $value, int $position, string $escQuote): ?array
+    {
+        if (
+            preg_match(
+                '/s:(?<length>\d+):' . preg_quote($escQuote, '/') . '/A',
+                $value,
+                $matches,
+                0,
+                $position
+            ) !== 1
+        ) {
+            return null;
+        }
+
+        $declaredLength = (int) $matches['length'];
+        $bodyStart = $position + \strlen($matches[0]);
+        $valueLength = \strlen($value);
+
+        // The declared length can never need more raw bytes than remain in the buffer, since
+        // each raw byte consumes at least one buffer byte. Rejecting here bounds the walk below
+        // and rules out a crafted huge/overflowing length (e.g. `s:999999999999:"`).
+        if ($declaredLength > $valueLength - $bodyStart) {
+            return null;
+        }
+
+        $cursor = $bodyStart;
+        $remaining = $declaredLength;
+        while ($remaining > 0) {
+            if ($cursor >= $valueLength) {
+                return null;
+            }
+            // A literal backslash always introduces a 2-byte SQL-escaped unit (MySQL escapes
+            // `\`, `"`, `'`, `\n`, `\r`, `\0` and Ctrl-Z each as backslash + one byte); any other
+            // byte is exactly 1 raw byte.
+            $cursor += $value[$cursor] === $escQuote[0] ? 2 : 1;
+            --$remaining;
+        }
+
+        if (substr($value, $cursor, \strlen($escQuote) + 1) !== $escQuote . ';') {
+            return null;
+        }
+
+        // Require the same serialization-boundary context the old regex did (preceded by one of
+        // '";{} and followed by one of '"} or a type marker like i:/a:/O:/N;), so a coincidental
+        // byte-accurate `s:<n>:"...";` inside ordinary plain-text content isn't mistaken for a
+        // real serialized string and "repaired". '}' is a valid predecessor too: it appears
+        // whenever the previous array/object value closes right before the next key or value.
+        if (
+            $position === 0
+            || !\in_array($value[$position - 1], ["'", '"', ';', '{', '}'], true)
+        ) {
+            return null;
+        }
+
+        $afterTerminator = $cursor + \strlen($escQuote) + 1;
+        if (
+            preg_match('/[\'"}]|[sidbaOCER]:|N;/A', $value, $matches, 0, $afterTerminator) !== 1
+        ) {
+            return null;
+        }
+
+        $body = substr($value, $bodyStart, $cursor - $bodyStart);
+        $consumedLength = $afterTerminator - $position;
+
+        return [$body, $declaredLength, $consumedLength];
+    }
+
+    /**
+     * Count the raw (unescaped) PHP string bytes represented by an SQL-escaped buffer,
+     * using the same convention as the cursor walk above: a literal backslash plus the
+     * following byte is one escaped unit and counts as a single raw byte.
+     */
+    private function rawByteLength(string $buffer, string $escQuote): int
+    {
+        $length = 0;
+        $cursor = 0;
+        $bufferLength = \strlen($buffer);
+        while ($cursor < $bufferLength) {
+            $cursor += $buffer[$cursor] === $escQuote[0] ? 2 : 1;
+            ++$length;
+        }
+
+        return $length;
     }
 
     /**

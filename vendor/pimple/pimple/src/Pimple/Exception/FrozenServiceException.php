@@ -26,7 +26,7 @@
 
 namespace Pimple\Exception;
 
-use Psr\Container\ContainerExceptionInterface;
+use WPMedia\BackWPup\Dependencies\Psr\Container\ContainerExceptionInterface;
 
 /**
  * An attempt to modify a frozen service was made.

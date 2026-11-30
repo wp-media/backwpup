@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-14 08:07+0000\n"
+"POT-Creation-Date: 2026-11-30 08:26+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -367,7 +367,7 @@ msgstr ""
 msgid "Add new job"
 msgstr ""
 
-#: inc/class-admin.php:651, inc/class-admin.php:652, inc/class-page-logs.php:466, inc/class-page-settings.php:619, parts/sidebar/advanced-settings.php:36
+#: inc/class-admin.php:651, inc/class-admin.php:652, inc/class-page-logs.php:466, inc/class-page-settings.php:620, parts/sidebar/advanced-settings.php:36
 msgid "Logs"
 msgstr ""
 
@@ -548,14 +548,14 @@ msgstr ""
 msgid "Cannot open source file %s."
 msgstr ""
 
-#: inc/class-cron.php:77
+#: inc/class-cron.php:82
 msgid "Aborted, because no progress for one hour!"
 msgstr ""
 
 #. translators: %s: Error message.
 #. translators: %s: path.
 #. translators: %s: folder name.
-#: inc/class-cron.php:133, inc/class-destination-folder.php:191, inc/class-job.php:1631, inc/class-job.php:1884, inc/class-job.php:2906, inc/class-jobtype-file.php:524
+#: inc/class-cron.php:138, inc/class-destination-folder.php:200, inc/class-job.php:1631, inc/class-job.php:1884, inc/class-job.php:2890, inc/class-jobtype-file.php:524
 msgid "Could not open path: %s"
 msgstr ""
 
@@ -749,43 +749,48 @@ msgid "You do not have enough space in your Dropbox."
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-destination-email.php:125
+#: inc/class-destination-email.php:133
 msgid "%d. Try to send backup with email&#160;&hellip;"
 msgstr ""
 
-#: inc/class-destination-email.php:134
+#: inc/class-destination-email.php:142
 msgid "Backup archive too big to be sent by email!"
 msgstr ""
 
 #. translators: %s: email address.
-#: inc/class-destination-email.php:144
+#: inc/class-destination-email.php:152
 msgid "Sending email to %s&hellip;"
 msgstr ""
 
 #. translators: %1$s = date, %2$s = job name.
-#: inc/class-destination-email.php:228
+#: inc/class-destination-email.php:241
 msgid "BackWPup archive from %1$s: %2$s"
 msgstr ""
 
 #. translators: %s = backup archive.
-#: inc/class-destination-email.php:238
+#: inc/class-destination-email.php:251
 msgid "Backup archive: %s"
 msgstr ""
 
-#: inc/class-destination-email.php:270, inc/class-destination-email.php:396
+#: inc/class-destination-email.php:283, inc/class-destination-email.php:414
 msgid "Error while sending email!"
 msgstr ""
 
-#: inc/class-destination-email.php:275, inc/class-destination-email.php:398
+#: inc/class-destination-email.php:288, inc/class-destination-email.php:416
 msgid "Email sent."
 msgstr ""
 
-#: inc/class-destination-email.php:385
+#: inc/class-destination-email.php:403
 msgid "BackWPup archive sending TEST Message"
 msgstr ""
 
-#: inc/class-destination-email.php:388
+#: inc/class-destination-email.php:406
 msgid "If this message reaches your inbox, sending backup archives via email should work for you."
+msgstr ""
+
+#. translators: %1$s = allowed programs, %2$s = allowed options.
+#: inc/class-destination-email.php:445
+msgid "The sendmail command is not allowed. Use the absolute path of one of these programs: %1$s. Allowed options: %2$s, -f followed by the sender address, and -a followed by the account name for msmtp. The command needs -t or -bs, and the program and its folder must be system files the PHP user can neither own nor write (owned by root when that user is unknown)."
 msgstr ""
 
 #: inc/class-destination-folder-downloader.php:71
@@ -811,7 +816,7 @@ msgid "Could not delete backup archive \"%s\", check permissions!"
 msgstr ""
 
 #. translators: %d: number of backup files.
-#: inc/class-destination-folder.php:225
+#: inc/class-destination-folder.php:234
 msgid "%d backup file deleted"
 msgid_plural "%d backup files deleted"
 msgstr[0] ""
@@ -1213,6 +1218,14 @@ msgstr[1] ""
 msgid "SugarSync API: %s"
 msgstr ""
 
+#: inc/class-destinations.php:155
+msgid "Sorry, you are not allowed to download backups."
+msgstr ""
+
+#: inc/class-destinations.php:160
+msgid "This file is not a backup of this job."
+msgstr ""
+
 #. translators: %s is the name of the encryption algorithm that is not supported in the current system.
 #: inc/class-encryption.php:155
 msgid "Give string was encrypted using %s but it is not currently supported in this system."
@@ -1223,38 +1236,38 @@ msgid "Given string was encrypted using a custom key but 'BACKWPUP_ENC_KEY' cons
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-file.php:210
+#: inc/class-file.php:218
 msgid "Folder %1$s not allowed, please use another folder."
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-file.php:219
+#: inc/class-file.php:227
 msgid "Folder %1$s is not in open basedir, please use another folder."
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-file.php:238
+#: inc/class-file.php:253
 msgid "Cannot create folder: %1$s"
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-file.php:247
+#: inc/class-file.php:262
 msgid "Folder \"%1$s\" is not writable"
 msgstr ""
 
-#: inc/class-file.php:414
+#: inc/class-file.php:443
 msgid "BackWPup will not backup folders and its sub folders when this file is inside."
 msgstr ""
 
-#: inc/class-install.php:126
+#: inc/class-install.php:129
 msgid "BackWPup Admin"
 msgstr ""
 
-#: inc/class-install.php:145
+#: inc/class-install.php:148
 msgid "BackWPup jobs checker"
 msgstr ""
 
-#: inc/class-install.php:164
+#: inc/class-install.php:167
 msgid "BackWPup jobs functions"
 msgstr ""
 
@@ -1519,259 +1532,259 @@ msgstr ""
 msgid "Restart after %1$d seconds."
 msgstr ""
 
-#: inc/class-job.php:2190
+#: inc/class-job.php:2174
 msgid "Backup can't be started because it is not created!"
 msgstr ""
 
-#: inc/class-job.php:2197
+#: inc/class-job.php:2181
 msgid "Job restarts due to inactivity for more than 5 minutes."
 msgstr ""
 
-#: inc/class-job.php:2327
+#: inc/class-job.php:2311
 msgid "Step aborted: too many attempts!"
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2421
+#: inc/class-job.php:2405
 msgid "%d. Trying to create backup archive &hellip;"
 msgstr ""
 
 #. translators: %s: archive compression method.
-#: inc/class-job.php:2437
+#: inc/class-job.php:2421
 msgctxt "Archive compression method"
 msgid "Compressing files as %s. Please be patient, this may take a moment."
 msgstr ""
 
-#: inc/class-job.php:2451
+#: inc/class-job.php:2435
 msgid "Adding Extra files to Archive"
 msgstr ""
 
-#: inc/class-job.php:2468, inc/class-job.php:2568
+#: inc/class-job.php:2452, inc/class-job.php:2552
 msgid "Cannot create backup archive correctly. Aborting creation."
 msgstr ""
 
 #. translators: %s: folder name.
-#: inc/class-job.php:2485
+#: inc/class-job.php:2469
 msgid "After restart on folder: %s"
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2506
+#: inc/class-job.php:2490
 msgid "Archiving Folder: %s"
 msgstr ""
 
-#: inc/class-job.php:2583
+#: inc/class-job.php:2567
 msgid "Backup archive created."
 msgstr ""
 
 #. translators: %s: archive size.
-#: inc/class-job.php:2612
+#: inc/class-job.php:2596
 msgid "Archive size is %s."
 msgstr ""
 
-#: inc/class-job.php:2601
+#: inc/class-job.php:2585
 msgid "The Backup archive will be too large for file operations with this PHP Version. You might want to consider splitting the backup job in multiple jobs with less files each."
 msgstr ""
 
 #. translators: 1: number of files, 2: total size.
-#: inc/class-job.php:2622
+#: inc/class-job.php:2606
 msgid "%1$d Files with %2$s in Archive."
 msgstr ""
 
-#: inc/class-job.php:2666
+#: inc/class-job.php:2650
 msgid "No encryption key was provided. Aborting encryption."
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2677
+#: inc/class-job.php:2661
 msgid "%d. Trying to encrypt archive &hellip;"
 msgstr ""
 
-#: inc/class-job.php:2687
+#: inc/class-job.php:2671
 msgid "Cannot open the archive for reading. Aborting encryption."
 msgstr ""
 
-#: inc/class-job.php:2695
+#: inc/class-job.php:2679
 msgid "Cannot write the encrypted archive. Aborting encryption."
 msgstr ""
 
-#: inc/class-job.php:2716
+#: inc/class-job.php:2700
 msgid "Could not initialize encryptor."
 msgstr ""
 
 #. translators: %s: encrypted data size.
-#: inc/class-job.php:2744
+#: inc/class-job.php:2728
 msgid "Encrypted %s of data."
 msgstr ""
 
-#: inc/class-job.php:2752
+#: inc/class-job.php:2736
 msgid "Unable to delete unencrypted archive."
 msgstr ""
 
-#: inc/class-job.php:2760
+#: inc/class-job.php:2744
 msgid "Unable to rename encrypted archive."
 msgstr ""
 
-#: inc/class-job.php:2766
+#: inc/class-job.php:2750
 msgid "Archive has been successfully encrypted."
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2814
+#: inc/class-job.php:2798
 msgctxt "Folder name"
 msgid "Folder %s does not exist"
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2827
+#: inc/class-job.php:2811
 msgctxt "Folder name"
 msgid "Folder %s is not readable"
 msgstr ""
 
 #. translators: %s: file path and size.
-#: inc/class-job.php:2887
+#: inc/class-job.php:2871
 msgid "File size of “%s” cannot be retrieved. File might be too large and will not be added to queue."
 msgstr ""
 
-#: inc/class-job.php:2876
+#: inc/class-job.php:2860
 msgid "File \"%s\" is not readable!"
 msgstr ""
 
-#: inc/class-job.php:2867
+#: inc/class-job.php:2851
 msgid "Link \"%s\" not following."
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2991
+#: inc/class-job.php:2975
 msgid "%d. Trying to generate a manifest file&#160;&hellip;"
 msgstr ""
 
-#: inc/class-job.php:3064
+#: inc/class-job.php:3048
 msgid "You may have noticed the manifest.json file in this archive."
 msgstr ""
 
-#: inc/class-job.php:3065
+#: inc/class-job.php:3049
 msgid "manifest.json might be needed for later restoring a backup from this archive."
 msgstr ""
 
-#: inc/class-job.php:3069
+#: inc/class-job.php:3053
 msgid "Please leave manifest.json untouched and in place. Otherwise it is safe to be ignored."
 msgstr ""
 
 #. translators: %s: file size.
-#: inc/class-job.php:3085
+#: inc/class-job.php:3069
 msgid "Added manifest.json file with %1$s to backup file list."
 msgstr ""
 
-#: inc/class-job.php:3114
+#: inc/class-job.php:3098
 msgid "Wrong BackWPup JobID"
 msgstr ""
 
-#: inc/class-job.php:3127
+#: inc/class-job.php:3111
 msgid "A BackWPup job is already running"
 msgstr ""
 
-#: inc/class-job.php:3281
+#: inc/class-job.php:3265
 msgctxt "SIGHUP: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Hangup detected on controlling terminal or death of controlling process"
 msgstr ""
 
-#: inc/class-job.php:3289
+#: inc/class-job.php:3273
 msgctxt "SIGINT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Interrupt from keyboard"
 msgstr ""
 
-#: inc/class-job.php:3297
+#: inc/class-job.php:3281
 msgctxt "SIGQUIT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Quit from keyboard"
 msgstr ""
 
-#: inc/class-job.php:3305
+#: inc/class-job.php:3289
 msgctxt "SIGILL: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Illegal Instruction"
 msgstr ""
 
-#: inc/class-job.php:3313
+#: inc/class-job.php:3297
 msgctxt "SIGABRT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Abort signal from abort(3)"
 msgstr ""
 
-#: inc/class-job.php:3321
+#: inc/class-job.php:3305
 msgctxt "SIGBUS: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Bus error (bad memory access)"
 msgstr ""
 
-#: inc/class-job.php:3329
+#: inc/class-job.php:3313
 msgctxt "SIGFPE: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Floating point exception"
 msgstr ""
 
-#: inc/class-job.php:3337
+#: inc/class-job.php:3321
 msgctxt "SIGSEGV: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Invalid memory reference"
 msgstr ""
 
-#: inc/class-job.php:3345
+#: inc/class-job.php:3329
 msgctxt "SIGTERM: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Termination signal"
 msgstr ""
 
-#: inc/class-job.php:3353
+#: inc/class-job.php:3337
 msgctxt "SIGSTKFLT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Stack fault on coprocessor"
 msgstr ""
 
-#: inc/class-job.php:3361
+#: inc/class-job.php:3345
 msgctxt "SIGUSR1: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "User-defined signal 1"
 msgstr ""
 
-#: inc/class-job.php:3369
+#: inc/class-job.php:3353
 msgctxt "SIGUSR2: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "User-defined signal 2"
 msgstr ""
 
-#: inc/class-job.php:3377
+#: inc/class-job.php:3361
 msgctxt "SIGURG: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Urgent condition on socket"
 msgstr ""
 
-#: inc/class-job.php:3385
+#: inc/class-job.php:3369
 msgctxt "SIGXCPU: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "CPU time limit exceeded"
 msgstr ""
 
-#: inc/class-job.php:3393
+#: inc/class-job.php:3377
 msgctxt "SIGXFSZ: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "File size limit exceeded"
 msgstr ""
 
-#: inc/class-job.php:3401
+#: inc/class-job.php:3385
 msgctxt "SIGPWR: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Power failure"
 msgstr ""
 
-#: inc/class-job.php:3409
+#: inc/class-job.php:3393
 msgctxt "SIGSYS: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Bad argument to routine"
 msgstr ""
 
 #. translators: 1: signal name, 2: signal description.
-#: inc/class-job.php:3423
+#: inc/class-job.php:3407
 msgid "Signal \"%1$s\" (%2$s) is sent to script!"
 msgstr ""
 
 #. translators: %s: system error.
-#: inc/class-job.php:3467, inc/class-job.php:3487
+#: inc/class-job.php:3451, inc/class-job.php:3471
 msgid "System: %s"
 msgstr ""
 
 #. translators: 1: exception class, 2: exception message.
-#: inc/class-job.php:3507
+#: inc/class-job.php:3491
 msgid "Exception caught in %1$s: %2$s"
 msgstr ""
 
-#: inc/class-job.php:3711, inc/class-page-jobs.php:567
+#: inc/class-job.php:3695, inc/class-page-jobs.php:567
 msgid "Copy of"
 msgstr ""
 
@@ -1856,7 +1869,7 @@ msgstr ""
 msgid "all"
 msgstr ""
 
-#: inc/class-jobtype-dbdump.php:83, inc/class-jobtype-wpexp.php:91, inc/class-jobtype-wpplugin.php:59, inc/class-page-backwpup.php:333, inc/class-page-backwpup.php:424, inc/class-page-settings.php:1034, inc/Pro/class-jobtype-dbdump.php:172
+#: inc/class-jobtype-dbdump.php:83, inc/class-jobtype-wpexp.php:91, inc/class-jobtype-wpplugin.php:59, inc/class-page-backwpup.php:333, inc/class-page-backwpup.php:424, inc/class-page-settings.php:1035, inc/Pro/class-jobtype-dbdump.php:172
 msgid "none"
 msgstr ""
 
@@ -2471,7 +2484,7 @@ msgstr ""
 msgid "Automatic updates"
 msgstr ""
 
-#: inc/class-page-about.php:724, inc/class-page-settings.php:78, inc/class-page-settings.php:1244
+#: inc/class-page-about.php:724, inc/class-page-settings.php:78, inc/class-page-settings.php:1245
 msgid "https://backwpup.com/?utm_source=backwpup_plugin&utm_medium=plugin&utm_campaign=in_product&utm_content=upgrade_cta_plugin"
 msgstr ""
 
@@ -3576,268 +3589,268 @@ msgstr ""
 msgid "Settings reset to default"
 msgstr ""
 
-#: inc/class-page-settings.php:592
+#: inc/class-page-settings.php:593
 msgid "Settings saved"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: inc/class-page-settings.php:608
+#: inc/class-page-settings.php:609
 msgid "%s &rsaquo; Settings"
 msgstr ""
 
-#: inc/class-page-settings.php:615, parts/sidebar/advanced-settings.php:24
+#: inc/class-page-settings.php:616, parts/sidebar/advanced-settings.php:24
 msgid "Jobs"
 msgstr ""
 
-#: inc/class-page-settings.php:617, parts/sidebar/advanced-settings.php:71, pro/parts/sidebar/settings-encryption.php:14
+#: inc/class-page-settings.php:618, parts/sidebar/advanced-settings.php:71, pro/parts/sidebar/settings-encryption.php:14
 msgid "Encryption"
 msgstr ""
 
-#: inc/class-page-settings.php:620, parts/sidebar/advanced-settings.php:48
+#: inc/class-page-settings.php:621, parts/sidebar/advanced-settings.php:48
 msgid "Network"
 msgstr ""
 
-#: inc/class-page-settings.php:621
+#: inc/class-page-settings.php:622
 msgid "API Keys"
 msgstr ""
 
-#: inc/class-page-settings.php:622
+#: inc/class-page-settings.php:623
 msgid "Information"
 msgstr ""
 
-#: inc/class-page-settings.php:624, parts/sidebar/advanced-settings.php:62
+#: inc/class-page-settings.php:625, parts/sidebar/advanced-settings.php:62
 msgid "License"
 msgstr ""
 
-#: inc/class-page-settings.php:646
+#: inc/class-page-settings.php:647
 msgid "Every time BackWPup runs a backup job, a log file is being generated. Choose where to store your log files and how many of them."
 msgstr ""
 
-#: inc/class-page-settings.php:656, parts/sidebar/settings-logs.php:50
+#: inc/class-page-settings.php:657, parts/sidebar/settings-logs.php:50
 msgid "Log file folder"
 msgstr ""
 
 #. translators: %s: WordPress content directory path.
-#: inc/class-page-settings.php:672
+#: inc/class-page-settings.php:673
 msgid "You can use absolute or relative path! Relative path is relative to %s."
 msgstr ""
 
-#: inc/class-page-settings.php:691
+#: inc/class-page-settings.php:692
 msgid "Maximum log files"
 msgstr ""
 
-#: inc/class-page-settings.php:703
+#: inc/class-page-settings.php:704
 msgid "Maximum log files in folder."
 msgstr ""
 
-#: inc/class-page-settings.php:707, inc/class-page-settings.php:712
+#: inc/class-page-settings.php:708, inc/class-page-settings.php:713
 msgid "Logging Level"
 msgstr ""
 
-#: inc/class-page-settings.php:724
+#: inc/class-page-settings.php:725
 msgid "Normal (translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:732
+#: inc/class-page-settings.php:733
 msgid "Normal (not translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:740
+#: inc/class-page-settings.php:741
 msgid "Debug (translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:748
+#: inc/class-page-settings.php:749
 msgid "Debug (not translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:753
+#: inc/class-page-settings.php:754
 msgid "Debug log has much more information than normal logs. It is for support and should be handled carefully. For support is the best to use a not translated log file. Usage of not translated logs can reduce the PHP memory usage too."
 msgstr ""
 
-#: inc/class-page-settings.php:769
+#: inc/class-page-settings.php:770
 msgid "There are a couple of general options for backup jobs. Set them here."
 msgstr ""
 
-#: inc/class-page-settings.php:779, parts/sidebar/settings-jobs.php:60
+#: inc/class-page-settings.php:780, parts/sidebar/settings-jobs.php:60
 msgid "Maximum number of retries for job steps"
 msgstr ""
 
-#: inc/class-page-settings.php:788
+#: inc/class-page-settings.php:789
 msgid "Maximum script execution time"
 msgstr ""
 
-#: inc/class-page-settings.php:793
+#: inc/class-page-settings.php:794
 msgid "Maximum PHP Script execution time"
 msgstr ""
 
-#: inc/class-page-settings.php:799
+#: inc/class-page-settings.php:800
 msgid "seconds."
 msgstr ""
 
-#: inc/class-page-settings.php:803
+#: inc/class-page-settings.php:804
 msgid "Job will restart before hitting maximum execution time. Restarts will be disabled on CLI usage. If <code>ALTERNATE_WP_CRON</code> has been defined, WordPress Cron will be used for restarts, so it can take a while. 0 means no maximum."
 msgstr ""
 
-#: inc/class-page-settings.php:818
+#: inc/class-page-settings.php:819
 msgid "Key to start jobs externally with an URL"
 msgstr ""
 
-#: inc/class-page-settings.php:831, parts/sidebar/settings-jobs.php:88
+#: inc/class-page-settings.php:832, parts/sidebar/settings-jobs.php:88
 msgid "Will be used to protect job starts from unauthorized person."
 msgstr ""
 
-#: inc/class-page-settings.php:840, inc/class-page-settings.php:845, parts/sidebar/settings-jobs.php:103
+#: inc/class-page-settings.php:841, inc/class-page-settings.php:846, parts/sidebar/settings-jobs.php:103
 msgid "Reduce server load"
 msgstr ""
 
-#: inc/class-page-settings.php:857
+#: inc/class-page-settings.php:858
 msgid "disabled"
 msgstr ""
 
-#: inc/class-page-settings.php:865
+#: inc/class-page-settings.php:866
 msgid "minimum"
 msgstr ""
 
-#: inc/class-page-settings.php:873
+#: inc/class-page-settings.php:874
 msgid "medium"
 msgstr ""
 
-#: inc/class-page-settings.php:881
+#: inc/class-page-settings.php:882
 msgid "maximum"
 msgstr ""
 
-#: inc/class-page-settings.php:886, parts/sidebar/settings-jobs.php:112
+#: inc/class-page-settings.php:887, parts/sidebar/settings-jobs.php:112
 msgid "This adds short pauses to the process. Can be used to reduce the CPU load."
 msgstr ""
 
-#: inc/class-page-settings.php:896
+#: inc/class-page-settings.php:897
 msgid "Empty output on working"
 msgstr ""
 
-#: inc/class-page-settings.php:902, inc/class-page-settings.php:919
+#: inc/class-page-settings.php:903, inc/class-page-settings.php:920
 msgid "Enable an empty Output on backup working."
 msgstr ""
 
-#: inc/class-page-settings.php:923
+#: inc/class-page-settings.php:924
 msgid "This do an empty output on job working. This can help in some situations or can break the working. You must test it."
 msgstr ""
 
-#: inc/class-page-settings.php:933
+#: inc/class-page-settings.php:934
 msgid "Windows IIS compatibility"
 msgstr ""
 
-#: inc/class-page-settings.php:939, inc/class-page-settings.php:955
+#: inc/class-page-settings.php:940, inc/class-page-settings.php:956
 msgid "Enable compatibility with IIS on Windows."
 msgstr ""
 
-#: inc/class-page-settings.php:960
+#: inc/class-page-settings.php:961
 msgid "There is a PHP bug (<a href=\"https://bugs.php.net/43817\">bug #43817</a>), which is triggered on some versions of Windows and IIS. Checking this box will enable a workaround for that bug. Only enable if you are getting errors about &ldquo;Permission denied&rdquo; in your logs."
 msgstr ""
 
 #. translators: %s: wp-cron.php URL.
-#: inc/class-page-settings.php:988
+#: inc/class-page-settings.php:989
 msgid "Authentication for <code>%s</code>"
 msgstr ""
 
-#: inc/class-page-settings.php:997
+#: inc/class-page-settings.php:998
 msgid "If you protected your blog with HTTP basic authentication (.htaccess), or you use a Plugin to secure wp-cron.php, then use the authentication methods below."
 msgstr ""
 
-#: inc/class-page-settings.php:1017, inc/class-page-settings.php:1022, parts/sidebar/settings-network.php:60
+#: inc/class-page-settings.php:1018, inc/class-page-settings.php:1023, parts/sidebar/settings-network.php:60
 msgid "Authentication method"
 msgstr ""
 
-#: inc/class-page-settings.php:1042
+#: inc/class-page-settings.php:1043
 msgid "Basic auth"
 msgstr ""
 
-#: inc/class-page-settings.php:1050
+#: inc/class-page-settings.php:1051
 msgid "WordPress User"
 msgstr ""
 
-#: inc/class-page-settings.php:1058
+#: inc/class-page-settings.php:1059
 msgid "Query argument"
 msgstr ""
 
-#: inc/class-page-settings.php:1074, parts/sidebar/parts/network-basic-authentication.php:21
+#: inc/class-page-settings.php:1075, parts/sidebar/parts/network-basic-authentication.php:21
 msgid "Basic Auth Username:"
 msgstr ""
 
-#: inc/class-page-settings.php:1102, parts/sidebar/parts/network-basic-authentication.php:30
+#: inc/class-page-settings.php:1103, parts/sidebar/parts/network-basic-authentication.php:30
 msgid "Basic Auth Password:"
 msgstr ""
 
-#: inc/class-page-settings.php:1126, inc/class-page-settings.php:1131, parts/sidebar/parts/network-user-authentication.php:32
+#: inc/class-page-settings.php:1127, inc/class-page-settings.php:1132, parts/sidebar/parts/network-user-authentication.php:32
 msgid "Select WordPress User"
 msgstr ""
 
-#: inc/class-page-settings.php:1172, parts/sidebar/parts/network-query-argument-authentication.php:21
+#: inc/class-page-settings.php:1173, parts/sidebar/parts/network-query-argument-authentication.php:21
 msgid "Query arg key=value:"
 msgstr ""
 
-#: inc/class-page-settings.php:1204
+#: inc/class-page-settings.php:1205
 msgid "Experiencing an issue and need to contact BackWPup support? Click the link below to get debug information you can send to us."
 msgstr ""
 
-#: inc/class-page-settings.php:1214, inc/class-page-settings.php:1330
+#: inc/class-page-settings.php:1215, inc/class-page-settings.php:1331
 msgid "Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1220
+#: inc/class-page-settings.php:1221
 msgid "Get Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1228
+#: inc/class-page-settings.php:1229
 msgid "You will find debug information below. Click the button to copy the debug info to send to support."
 msgstr ""
 
-#: inc/class-page-settings.php:1237
+#: inc/class-page-settings.php:1238
 msgid "<strong>Note</strong>: Would you like faster, more streamlined support? Pro users can contact BackWPup from right within the plugin."
 msgstr ""
 
-#: inc/class-page-settings.php:1245
+#: inc/class-page-settings.php:1246
 msgid "Get Pro"
 msgstr ""
 
-#: inc/class-page-settings.php:1258
+#: inc/class-page-settings.php:1259
 msgid "Copy Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1265
+#: inc/class-page-settings.php:1266
 msgid "Debug info copied to clipboard."
 msgstr ""
 
-#: inc/class-page-settings.php:1276
+#: inc/class-page-settings.php:1277
 msgid "Could not copy debug info. You can simply press ctrl+C to copy it."
 msgstr ""
 
-#: inc/class-page-settings.php:1339, inc/class-page-settings.php:1343
+#: inc/class-page-settings.php:1340, inc/class-page-settings.php:1344
 msgid "Setting"
 msgstr ""
 
-#: inc/class-page-settings.php:1339, inc/class-page-settings.php:1343
+#: inc/class-page-settings.php:1340, inc/class-page-settings.php:1344
 msgid "Value"
 msgstr ""
 
-#: inc/class-page-settings.php:1363
+#: inc/class-page-settings.php:1364
 msgid "Save Changes"
 msgstr ""
 
-#: inc/class-page-settings.php:1373
+#: inc/class-page-settings.php:1374
 msgid "Reset all settings to default"
 msgstr ""
 
 #. translators: %s: Error message.
-#: inc/class-page-settings.php:1410
+#: inc/class-page-settings.php:1411
 msgid "Error testing authentication: $s"
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: inc/class-page-settings.php:1421
+#: inc/class-page-settings.php:1422
 msgid "Unexpected HTTP status code \"%d\" while testing authentication."
 msgstr ""
 
-#: inc/class-page-settings.php:1416
+#: inc/class-page-settings.php:1417
 msgid "The Basic Auth username or password is incorrect."
 msgstr ""
 

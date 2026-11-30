@@ -83,6 +83,20 @@ class BackWPup_Destination_Folder extends BackWPup_Destinations {
 	/**
 	 * {@inheritdoc}
 	 *
+	 * Links carry either the full path or the file name. The downloader only uses the file name,
+	 * inside the job's backup folder, so that is what identifies the backup.
+	 *
+	 * @param string $file_path File path or name.
+	 *
+	 * @return string
+	 */
+	protected function backup_key( string $file_path ): string {
+		return basename( parent::backup_key( $file_path ) );
+	}
+
+	/**
+	 * {@inheritdoc}
+	 *
 	 * @param string|null $jobdest Job destination identifier.
 	 */
 	public function file_get_list( ?string $jobdest = '' ): array {
@@ -96,12 +110,7 @@ class BackWPup_Destination_Folder extends BackWPup_Destinations {
 		$filecounter       = 0;
 		$files             = [];
 		$backup_folder     = BackWPup_File::get_absolute_path( $backup_folder );
-		$not_allowed_files = [
-			'index.php',
-			'.htaccess',
-			'.donotbackup',
-			'Web.config',
-		];
+		$not_allowed_files = BackWPup_File::protection_file_names();
 
 		if ( is_dir( $backup_folder ) ) {
 			$dir = $this->get_backwpup_directory( $backup_folder );

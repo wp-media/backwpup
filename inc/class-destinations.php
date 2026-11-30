@@ -145,12 +145,23 @@ abstract class BackWPup_Destinations {
 	 * @return void
 	 */
 	public function file_download( int $jobid, string $file_path, ?string $local_file_path = null ): void {
-		$filename = untrailingslashit( BackWPup::get_plugin_data( 'temp' ) ) . '/' . basename( $local_file_path ?: $file_path );
-
 		// Dynamically get downloader class.
 		$class_name  = get_class( $this );
 		$parts       = explode( '_', $class_name );
 		$destination = array_pop( $parts );
+
+		// Rights first, so the refusal below tells nothing about which backups exist.
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to download backups.', 'backwpup' ), '', [ 'response' => 403 ] );
+		}
+
+		// The path comes from the request: only a backup this job lists may be fetched with the stored credentials.
+		if ( ! $this->is_job_backup( $jobid . '_' . $destination, $file_path ) ) {
+			wp_die( esc_html__( 'This file is not a backup of this job.', 'backwpup' ), '', [ 'response' => 403 ] );
+		}
+
+		$filename = untrailingslashit( BackWPup::get_plugin_data( 'temp' ) ) . '/' . basename( $local_file_path ?: $file_path );
+		$jobid    = $this->download_job_id( $jobid );
 
 		$downloader = new BackWpup_Download_Handler(
 			new BackWPup_Download_File(
@@ -182,6 +193,50 @@ abstract class BackWPup_Destinations {
 
 		// Download the file.
 		$downloader->handle();
+	}
+
+	/**
+	 * Job whose settings the downloader uses to reach the destination.
+	 *
+	 * @param int $jobid The job the backup belongs to.
+	 *
+	 * @return int
+	 */
+	protected function download_job_id( int $jobid ): int {
+		return $jobid;
+	}
+
+	/**
+	 * Tells whether a file is one of the backups this destination lists for the job.
+	 *
+	 * @param string $jobdest   The job destination identifier, "<jobid>_<destination>".
+	 * @param string $file_path Remote file path, as sent by the download link.
+	 *
+	 * @return bool
+	 */
+	protected function is_job_backup( string $jobdest, string $file_path ): bool {
+		$file_key = $this->backup_key( $file_path );
+
+		foreach ( $this->file_get_list( $jobdest ) as $backup ) {
+			if ( isset( $backup['file'] ) && $this->backup_key( (string) $backup['file'] ) === $file_key ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Form of a backup path that two links to the same backup share.
+	 *
+	 * Links pass the path through sanitize_text_field(), and some store it without the leading slash.
+	 *
+	 * @param string $file_path Remote file path.
+	 *
+	 * @return string
+	 */
+	protected function backup_key( string $file_path ): string {
+		return ltrim( trim( sanitize_text_field( $file_path ) ), '/' );
 	}
 
 	/**

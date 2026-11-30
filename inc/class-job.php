@@ -411,7 +411,7 @@ class BackWPup_Job {
 		// Set logfile.
 		$log_folder    = get_site_option( 'backwpup_cfg_logfolder' );
 		$log_folder    = BackWPup_File::get_absolute_path( $log_folder );
-		$this->logfile = $log_folder . 'backwpup_log_' . BackWPup::get_generated_hash( 6 ) . '_' . wp_date(
+		$this->logfile = $log_folder . 'backwpup_log_' . BackWPup::get_generated_hash( 16 ) . '_' . wp_date(
 			'Y-m-d_H-i-s',
 			time()
 		) . '.html';
@@ -1859,7 +1859,7 @@ class BackWPup_Job {
 	public static function clean_temp_folder() {
 		$instance            = new self();
 		$temp_dir            = BackWPup::get_plugin_data( 'TEMP' );
-		$do_not_delete_files = [ '.htaccess', 'nginx.conf', 'index.php', '.', '..', '.donotbackup', '.backwpup_job_started' ];
+		$do_not_delete_files = array_merge( BackWPup_File::protection_file_names(), [ 'nginx.conf', '.', '..', '.backwpup_job_started' ] );
 
 		if ( is_writable( $temp_dir ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
 			try {
@@ -2067,37 +2067,21 @@ class BackWPup_Job {
 			$query_args['_nonce'] = null;
 		}
 
-		if ( ! empty( $authentication['user_id'] ) && 'user' === $authentication['method'] ) {
-			// Cache cookies for auth, keyed by the configured user ID so that
-			// changing the user in settings always produces a fresh cookie.
-			$transient_key = 'backwpup_cookies_' . (int) $authentication['user_id'];
-			$cookies       = get_site_transient( $transient_key );
-			// Strict false check: empty array is a valid cached value (invalid user).
-			if ( false === $cookies || ! is_array( $cookies ) ) {
-				$cookies = [];
-				$user_id = (int) $authentication['user_id'];
-				$user    = get_userdata( $user_id );
-				if ( ! empty( $user ) && $user->exists() ) {
-					$expiration                  = time() + ( 2 * DAY_IN_SECONDS );
-					$manager                     = WP_Session_Tokens::get_instance( $user_id );
-					$token                       = $manager->create( $expiration );
-					$cookies[ LOGGED_IN_COOKIE ] = wp_generate_auth_cookie(
-						$user_id,
-						$expiration,
-						'logged_in',
-						$token
-					);
-				}
-				set_site_transient( $transient_key, $cookies, 2 * DAY_IN_SECONDS );
-			}
+		// Links are only shown or redirected to, never requested here: they need no session.
+		$sends_request = ! in_array( $starttype, [ 'runnowlink', 'runext', 'restartalt' ], true );
+
+		if ( $sends_request && ! empty( $authentication['user_id'] ) && 'user' === $authentication['method'] ) {
+			$cookies = BackWPup_Cron::loopback_auth_cookies( (int) $authentication['user_id'] );
 		} else {
 			$cookies = '';
 		}
 
 		$cron_request = [
-			'url'  => add_query_arg( $query_args, $url ),
-			'key'  => $query_args['doing_wp_cron'],
-			'args' => [
+			// Tells authenticate_cron_request() this request handles its own cookies.
+			'backwpup' => true,
+			'url'      => add_query_arg( $query_args, $url ),
+			'key'      => $query_args['doing_wp_cron'],
+			'args'     => [
 				'blocking'   => ! function_exists( 'curl_init' ),
 				'sslverify'  => false,
 				'timeout'    => 0.01,
@@ -2128,7 +2112,7 @@ class BackWPup_Job {
 			$cron_request['args']['blocking'] = true;
 		}
 
-		if ( ! in_array( $starttype, [ 'runnowlink', 'runext', 'restartalt' ], true ) ) {
+		if ( $sends_request ) {
 			delete_transient( 'doing_cron' );
 
 			return wp_remote_post( $cron_request['url'], $cron_request['args'] );

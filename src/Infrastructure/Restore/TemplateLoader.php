@@ -104,6 +104,13 @@ final class TemplateLoader
             : $this->step
         );
         // phpcs:enable
+
+        // Migrate URL is Pro-only. The UI only ever links to step 4 when is_pro() is true, but
+        // that's client-side only — clamp back to step 3 so a direct/crafted request can't
+        // reach it on a Free-edition install.
+        if ($this->step === 4 && !\BackWPup::is_pro()) {
+            $this->step = 3;
+        }
     }
 
     /**

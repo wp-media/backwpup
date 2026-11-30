@@ -25,6 +25,7 @@ class ServiceProvider extends AbstractServiceProvider {
 		'log_formatter',
 		'log_writer',
 		'log_excerpt_reader',
+		Subscriber::class,
 	];
 
 	/**
@@ -55,6 +56,7 @@ class ServiceProvider extends AbstractServiceProvider {
 		$this->getContainer()->addShared( 'log_formatter', WpDateLogFormatter::class );
 		$this->getContainer()->addShared( 'log_writer', HtmlLogWriter::class );
 		$this->getContainer()->addShared( 'log_excerpt_reader', HtmlLogExcerptReader::class );
+		$this->getContainer()->addShared( Subscriber::class );
 	}
 
 	/**
@@ -63,6 +65,6 @@ class ServiceProvider extends AbstractServiceProvider {
 	 * @return array<int, mixed>
 	 */
 	public function get_subscribers() {
-		return [];
+		return [ Subscriber::class ];
 	}
 }
