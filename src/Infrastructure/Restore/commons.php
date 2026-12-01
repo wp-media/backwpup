@@ -482,7 +482,10 @@ function create_project_temp_dir(Container $container): void
 function restore_boot(): void
 {
     // Session is needed if we want to use notifications.
-    session_start(); // phpcs:ignore
+    // Avoid PHP 8.2+ notice when another plugin/theme already started a session.
+    if ( session_status() === PHP_SESSION_NONE ) {
+        session_start(); // phpcs:ignore
+    }
 
     $container = restore_container(null);
     restore_registry();
