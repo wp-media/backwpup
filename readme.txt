@@ -5,7 +5,7 @@ Tags: backup, restore, cloud backup, database backup, wordpress backup
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.7.9
+Stable tag: 5.7.10
 License: GPLv2+
 
 Back up, restore, and protect your WordPress website with automated backups, cloud storage, one-click recovery, and AI-assisted backup management.
@@ -180,6 +180,11 @@ BackWPup is designed to run across a wide range of WordPress hosting environment
 
 
 == Changelog ==
+= 5.7.10 =
+Release date: December 22, 2026
+
+* Fix: Pro-only Prevented a job from silently uploading an unencrypted archive after a mid-encryption restart.
+
 = 5.7.9 =
 Release date: November 30, 2026
 
