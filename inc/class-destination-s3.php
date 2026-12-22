@@ -344,10 +344,12 @@ class BackWPup_Destination_S3 extends BackWPup_Destinations
             $jobid = $job;
         }
 
-        if (empty($job_object->job['s3base_url'])) {
-            $aws_destination = BackWPup_S3_Destination::from_option($job_object->job['s3region']);
+        $base_url = $job_object ? ($job_object->job['s3base_url'] ?? '') : BackWPup_Option::get($jobid, 's3base_url');
+        if (empty($base_url)) {
+            $region = $job_object ? $job_object->job['s3region'] : BackWPup_Option::get($jobid, 's3region');
+            $aws_destination = BackWPup_S3_Destination::from_option($region);
         } else {
-            $aws_destination = BackWPup_S3_Destination::from_job_id($job_object->job['jobid']);
+            $aws_destination = BackWPup_S3_Destination::from_job_id($jobid);
         }
         $s3 = $aws_destination->client(
             BackWPup_Option::get($jobid, 's3accesskey'),
