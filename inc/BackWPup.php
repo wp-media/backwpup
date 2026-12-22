@@ -57,6 +57,24 @@ final class BackWPup {
 	}
 
 	/**
+	 * The stored symmetric encryption key, only when Pro's files are present on disk.
+	 *
+	 * The option is written only by Pro's encryption settings. Gating this on Pro's class
+	 * presence, the same composition check already used elsewhere in this codebase, instead of
+	 * on the raw option value, means a key left behind by a Pro-to-Free downgrade is never read
+	 * or acted on by the shared backup/encryption code.
+	 *
+	 * @return string
+	 */
+	public static function symmetric_encryption_key() {
+		if ( ! class_exists( \BackWPup_Pro::class, false ) ) {
+			return '';
+		}
+
+		return (string) get_site_option( 'backwpup_cfg_encryptionkey', '' );
+	}
+
+	/**
 	 * Get information about the Plugin.
 	 *
 	 * @param string $name Name of info to get or NULL to get all.

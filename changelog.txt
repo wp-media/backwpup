@@ -1,4 +1,9 @@
 == Changelog ==
+= 5.7.10 =
+Release date: December 22, 2026
+
+* Fix: Prevented a job from silently uploading an unencrypted archive after a mid-encryption restart.
+
 = 5.7.9 =
 Release date: November 30, 2026
 

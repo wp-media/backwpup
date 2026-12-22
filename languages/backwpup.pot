@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30 08:26+0000\n"
+"POT-Creation-Date: 2026-12-22 13:14+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "BackWPup – WordPress Backup & Restore Plugin"
 msgstr ""
 
-#: backwpup.php:7, inc/class-job.php:625, inc/class-jobtype-dbcheck.php:11, inc/class-jobtype-file.php:12, inc/class-jobtype-wpexp.php:19, inc/class-jobtype-wpplugin.php:11, inc/class-page-backwpup.php:248, inc/class-page-backwpup.php:256, inc/class-page-backwpup.php:260
+#: backwpup.php:7, inc/class-job.php:632, inc/class-jobtype-dbcheck.php:11, inc/class-jobtype-file.php:12, inc/class-jobtype-wpexp.php:19, inc/class-jobtype-wpplugin.php:11, inc/class-page-backwpup.php:248, inc/class-page-backwpup.php:256, inc/class-page-backwpup.php:260
 msgid "https://backwpup.com"
 msgstr ""
 
@@ -227,82 +227,82 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: inc/BackWPup.php:201, inc/class-page-backups.php:314
+#: inc/BackWPup.php:219, inc/class-page-backups.php:314
 msgid "Folder"
 msgstr ""
 
-#: inc/BackWPup.php:202
+#: inc/BackWPup.php:220
 msgid "Backup to Folder"
 msgstr ""
 
-#: inc/BackWPup.php:216
+#: inc/BackWPup.php:234
 msgid "Email"
 msgstr ""
 
-#: inc/BackWPup.php:217
+#: inc/BackWPup.php:235
 msgid "Backup sent via email"
 msgstr ""
 
-#: inc/BackWPup.php:231
+#: inc/BackWPup.php:249
 msgid "FTP"
 msgstr ""
 
-#: inc/BackWPup.php:232
+#: inc/BackWPup.php:250
 msgid "Backup to FTP"
 msgstr ""
 
-#: inc/BackWPup.php:246, inc/class-destination-dropbox.php:409
+#: inc/BackWPup.php:264, inc/class-destination-dropbox.php:409
 msgid "Dropbox"
 msgstr ""
 
-#: inc/BackWPup.php:247, inc/class-page-about.php:567
+#: inc/BackWPup.php:265, inc/class-page-about.php:567
 msgid "Backup to Dropbox"
 msgstr ""
 
-#: inc/BackWPup.php:261, parts/sidebar/storage-S3.php:69
+#: inc/BackWPup.php:279, parts/sidebar/storage-S3.php:69
 msgid "S3 Service"
 msgstr ""
 
-#: inc/BackWPup.php:262
+#: inc/BackWPup.php:280
 msgid "Backup to an S3 Service"
 msgstr ""
 
-#: inc/BackWPup.php:276
+#: inc/BackWPup.php:294
 msgid "MS Azure"
 msgstr ""
 
-#: inc/BackWPup.php:277
+#: inc/BackWPup.php:295
 msgid "Backup to Microsoft Azure (Blob)"
 msgstr ""
 
-#: inc/BackWPup.php:291
+#: inc/BackWPup.php:309
 msgid "RSC"
 msgstr ""
 
-#: inc/BackWPup.php:292, inc/class-page-about.php:572
+#: inc/BackWPup.php:310, inc/class-page-about.php:572
 msgid "Backup to Rackspace Cloud Files"
 msgstr ""
 
-#: inc/BackWPup.php:306
+#: inc/BackWPup.php:324
 msgid "SugarSync"
 msgstr ""
 
-#: inc/BackWPup.php:307, inc/class-page-about.php:587
+#: inc/BackWPup.php:325, inc/class-page-about.php:587
 msgid "Backup to SugarSync"
 msgstr ""
 
 #. translators: %1$s = current PHP version, %2$s = needed PHP version.
-#: inc/BackWPup.php:336
+#: inc/BackWPup.php:354
 msgid "PHP Version %1$s is to low, you need Version %2$s or above."
 msgstr ""
 
 #. translators: %s = function name.
-#: inc/BackWPup.php:351
+#: inc/BackWPup.php:369
 msgid "Missing function \"%s\"."
 msgstr ""
 
 #. translators: %s = class name.
-#: inc/BackWPup.php:367
+#: inc/BackWPup.php:385
 msgid "Missing class \"%s\"."
 msgstr ""
 
@@ -315,102 +315,78 @@ msgstr ""
 msgid "Debug Information"
 msgstr ""
 
-#: inc/class-admin.php:373, inc/class-page-settings.php:393
-msgid "Public key is valid."
-msgstr ""
-
-#: inc/class-admin.php:374, inc/class-page-settings.php:394
-msgid "Public key is invalid."
-msgstr ""
-
-#: inc/class-admin.php:375, inc/class-page-settings.php:395
-msgid "Please enter your private key."
-msgstr ""
-
-#: inc/class-admin.php:376, inc/class-page-settings.php:396
-msgid "Please enter a public key first, or generate a key pair."
-msgstr ""
-
-#: inc/class-admin.php:380, inc/class-page-settings.php:400
-msgid "Please download the private key before continuing. If you do not save it locally, you cannot decrypt your backups later."
-msgstr ""
-
-#: inc/class-admin.php:384, inc/class-page-settings.php:404
-msgid "Please download the key before continuing. If you do not save it locally, you cannot decrypt your backups later."
-msgstr ""
-
-#: inc/class-admin.php:444
+#: inc/class-admin.php:428
 msgid "View details"
 msgstr ""
 
-#: inc/class-admin.php:460, inc/class-admin.php:537, inc/class-admin.php:755, inc/class-admin.php:756
+#: inc/class-admin.php:444, inc/class-admin.php:521, inc/class-admin.php:739, inc/class-admin.php:740
 msgid "Settings"
 msgstr ""
 
-#: inc/class-admin.php:499, inc/class-admin.php:500
+#: inc/class-admin.php:483, inc/class-admin.php:484
 msgid "Docs"
 msgstr ""
 
-#: inc/class-admin.php:514, inc/class-admin.php:515, parts/alerts/backup-success-nudge.php:46
+#: inc/class-admin.php:498, inc/class-admin.php:499, parts/alerts/backup-success-nudge.php:46
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: inc/class-admin.php:550, inc/class-admin.php:551
+#: inc/class-admin.php:534, inc/class-admin.php:535
 msgid "First Backup"
 msgstr ""
 
-#: inc/class-admin.php:573, inc/class-admin.php:574
+#: inc/class-admin.php:557, inc/class-admin.php:558
 msgid "Legacy Jobs"
 msgstr ""
 
-#: inc/class-admin.php:612, inc/class-admin.php:613
+#: inc/class-admin.php:596, inc/class-admin.php:597
 msgid "Add new job"
 msgstr ""
 
-#: inc/class-admin.php:651, inc/class-admin.php:652, inc/class-page-logs.php:466, inc/class-page-settings.php:620, parts/sidebar/advanced-settings.php:36
+#: inc/class-admin.php:635, inc/class-admin.php:636, inc/class-page-logs.php:466, inc/class-page-settings.php:604, parts/sidebar/advanced-settings.php:36
 msgid "Logs"
 msgstr ""
 
-#: inc/class-admin.php:693, inc/class-admin.php:694
+#: inc/class-admin.php:677, inc/class-admin.php:678
 msgid "Onboarding"
 msgstr ""
 
-#: inc/class-admin.php:715, inc/class-admin.php:716, inc/class-adminbar.php:108
+#: inc/class-admin.php:699, inc/class-admin.php:700, inc/class-adminbar.php:108
 msgid "Backups"
 msgstr ""
 
-#: inc/class-admin.php:780, inc/class-admin.php:781
+#: inc/class-admin.php:764, inc/class-admin.php:765
 msgid "Restore backup"
 msgstr ""
 
-#: inc/class-admin.php:822, inc/class-admin.php:823
+#: inc/class-admin.php:806, inc/class-admin.php:807
 msgid "About"
 msgstr ""
 
-#: inc/class-admin.php:874, inc/class-admin.php:881
+#: inc/class-admin.php:858, inc/class-admin.php:865
 msgid "Cheating, huh?"
 msgstr ""
 
 #. translators: %s: BackWPup website URL.
-#: inc/class-admin.php:966
+#: inc/class-admin.php:950
 msgid "<a class=\"backwpup-get-pro\" href=\"%s\" target=\"_blank\">Get BackWPup Pro now.</a>"
 msgstr ""
 
 #. translators: %s: BackWPup version.
-#: inc/class-admin.php:1004
+#: inc/class-admin.php:988
 msgid "version %s"
 msgstr ""
 
 #. translators: %s: WordPress version number.
-#: inc/class-admin.php:1011
+#: inc/class-admin.php:995
 msgid "WordPress version %s"
 msgstr ""
 
-#: inc/class-admin.php:1053
+#: inc/class-admin.php:1037
 msgid "Add BackWPup Role"
 msgstr ""
 
-#: inc/class-admin.php:1060
+#: inc/class-admin.php:1044
 msgid "&mdash; No additional role for BackWPup &mdash;"
 msgstr ""
 
@@ -555,7 +531,7 @@ msgstr ""
 #. translators: %s: Error message.
 #. translators: %s: path.
 #. translators: %s: folder name.
-#: inc/class-cron.php:138, inc/class-destination-folder.php:200, inc/class-job.php:1631, inc/class-job.php:1884, inc/class-job.php:2890, inc/class-jobtype-file.php:524
+#: inc/class-cron.php:138, inc/class-destination-folder.php:200, inc/class-job.php:1638, inc/class-job.php:1891, inc/class-job.php:2950, inc/class-jobtype-file.php:524
 msgid "Could not open path: %s"
 msgstr ""
 
@@ -1306,485 +1282,505 @@ msgstr ""
 msgid "Creates archive"
 msgstr ""
 
-#: inc/class-job.php:521
+#: inc/class-job.php:527
+msgid "Archive encryption is configured but BackWPup Pro is not active; this backup will be stored without encryption."
+msgstr ""
+
+#: inc/class-job.php:522
 msgid "Encrypts the archive"
 msgstr ""
 
-#: inc/class-job.php:567
+#: inc/class-job.php:574
 msgid "End of Job"
 msgstr ""
 
 #. translators: %1$s = job name, %2$s = date, %3$s = time.
-#: inc/class-job.php:595
+#: inc/class-job.php:602
 msgid "BackWPup log for %1$s from %2$s at %3$s"
 msgstr ""
 
 #. translators: %1$s: plugin name, %2$s: plugin version, %3$s: plugin URL.
-#: inc/class-job.php:618
+#: inc/class-job.php:625
 msgctxt "Plugin name; Plugin Version; plugin url"
 msgid "[INFO] %1$s %2$s; A project of WP Media"
 msgstr ""
 
 #. translators: 1: WordPress version, 2: site URL.
-#: inc/class-job.php:629
+#: inc/class-job.php:636
 msgctxt "WordPress Version; Blog url"
 msgid "[INFO] WordPress %1$s on %2$s"
 msgstr ""
 
-#: inc/class-job.php:633
+#: inc/class-job.php:640
 msgid "Normal"
 msgstr ""
 
-#: inc/class-job.php:636
+#: inc/class-job.php:643
 msgid "Debug"
 msgstr ""
 
-#: inc/class-job.php:639
+#: inc/class-job.php:646
 msgid "(translated)"
 msgstr ""
 
 #. translators: 1: log level, 2: translation flag.
-#: inc/class-job.php:643
+#: inc/class-job.php:650
 msgid "[INFO] Log Level: %1$s %2$s"
 msgstr ""
 
 #. translators: %s: job name.
-#: inc/class-job.php:653
+#: inc/class-job.php:660
 msgid "[INFO] BackWPup job: %1$s"
 msgstr ""
 
 #. translators: 1: user login, 2: user ID.
-#: inc/class-job.php:660
+#: inc/class-job.php:667
 msgid "[INFO] Runs with user: %1$s (%2$d) "
 msgstr ""
 
-#: inc/class-job.php:694
+#: inc/class-job.php:701
 msgid "[INFO] BackWPup no automatic job start configured"
 msgstr ""
 
-#: inc/class-job.php:692
+#: inc/class-job.php:699
 msgid "[INFO] BackWPup job start with link is active"
 msgstr ""
 
-#: inc/class-job.php:677, inc/class-page-backwpup.php:326, inc/class-page-jobs.php:415
+#: inc/class-job.php:684, inc/class-page-backwpup.php:326, inc/class-page-jobs.php:415
 msgid "Not scheduled!"
 msgstr ""
 
-#: inc/class-job.php:686
+#: inc/class-job.php:693
 msgid "[INFO] Cron: %1$s; Next: %2$s "
 msgstr ""
 
-#: inc/class-job.php:704
+#: inc/class-job.php:711
 msgid "[INFO] BackWPup job started form commandline interface"
 msgstr ""
 
-#: inc/class-job.php:702
+#: inc/class-job.php:709
 msgid "[INFO] BackWPup job started from external url"
 msgstr ""
 
-#: inc/class-job.php:700
+#: inc/class-job.php:707
 msgid "[INFO] BackWPup job started manually"
 msgstr ""
 
-#: inc/class-job.php:698
+#: inc/class-job.php:705
 msgid "[INFO] BackWPup job started from wp-cron"
 msgstr ""
 
-#: inc/class-job.php:716
+#: inc/class-job.php:723
 msgid "[INFO] PHP ver.:"
 msgstr ""
 
 #. translators: %d: time in seconds.
-#: inc/class-job.php:722
+#: inc/class-job.php:729
 msgid "[INFO] Maximum PHP script execution time is %1$d seconds"
 msgstr ""
 
 #. translators: %d: time in seconds.
-#: inc/class-job.php:730
+#: inc/class-job.php:737
 msgid "[INFO] Script restart time is configured to %1$d seconds"
 msgstr ""
 
 #. translators: %s: MySQL version.
-#: inc/class-job.php:745
+#: inc/class-job.php:752
 msgid "[INFO] MySQL ver.: %s"
 msgstr ""
 
 #. translators: %s: web server info.
-#: inc/class-job.php:752
+#: inc/class-job.php:759
 msgid "[INFO] Web Server: %s"
 msgstr ""
 
 #. translators: 1: cURL version, 2: SSL version.
-#: inc/class-job.php:760
+#: inc/class-job.php:767
 msgid "[INFO] curl ver.: %1$s; %2$s"
 msgstr ""
 
 #. translators: %s: temporary folder path.
-#: inc/class-job.php:767
+#: inc/class-job.php:774
 msgid "[INFO] Temp folder is: %s"
 msgstr ""
 
 #. translators: %s: log file name.
-#: inc/class-job.php:778
+#: inc/class-job.php:785
 msgid "[INFO] Logfile is: %s"
 msgstr ""
 
 #. translators: %s: backup type.
-#: inc/class-job.php:800
+#: inc/class-job.php:807
 msgid "[INFO] Backup type is: %s"
 msgstr ""
 
-#: inc/class-job.php:794
+#: inc/class-job.php:801
 msgid "[INFO] Backup file is located at: %s"
 msgstr ""
 
-#: inc/class-job.php:814
+#: inc/class-job.php:821
 msgid "Could not write log file"
 msgstr ""
 
-#: inc/class-job.php:828
+#: inc/class-job.php:835
 msgid "No destination correctly defined for backup! Please correct job settings."
 msgstr ""
 
-#: inc/class-job.php:1011
+#: inc/class-job.php:1018
 msgid "Cannot initialize WP Filesystem. Job will be aborted."
 msgstr ""
 
-#: inc/class-job.php:1022
+#: inc/class-job.php:1029
 msgid "Cannot write progress to working file. Job will be aborted."
 msgstr ""
 
-#: inc/class-job.php:1100, inc/class-page-jobs.php:1176
+#: inc/class-job.php:1107, inc/class-page-jobs.php:1176
 msgid "WARNING:"
 msgstr ""
 
-#: inc/class-job.php:1110, inc/class-page-jobs.php:1173
+#: inc/class-job.php:1117, inc/class-page-jobs.php:1173
 msgid "ERROR:"
 msgstr ""
 
-#: inc/class-job.php:1115
+#: inc/class-job.php:1122
 msgid "DEPRECATED:"
 msgstr ""
 
-#: inc/class-job.php:1119
+#: inc/class-job.php:1126
 msgid "STRICT NOTICE:"
 msgstr ""
 
-#: inc/class-job.php:1125
+#: inc/class-job.php:1132
 msgid "RECOVERABLE ERROR:"
 msgstr ""
 
 #. translators: %d: number of runs before debug log mode will be set to normal.
-#: inc/class-job.php:1332
+#: inc/class-job.php:1339
 msgid "Resetting log level from debug to normal mode after %d more executions."
 msgstr ""
 
-#: inc/class-job.php:1326
+#: inc/class-job.php:1333
 msgid "Resetting log level from debug to normal mode."
 msgstr ""
 
-#: inc/class-job.php:1601
+#: inc/class-job.php:1608
 msgid "Backup aborted!"
 msgstr ""
 
 #. translators: %d: number of log files.
-#: inc/class-job.php:1655
+#: inc/class-job.php:1662
 msgid "%d old log deleted"
 msgid_plural "%d old logs deleted"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: runtime in seconds.
-#: inc/class-job.php:1698
+#: inc/class-job.php:1705
 msgid "Job done in %s seconds."
 msgstr ""
 
-#: inc/class-job.php:1686
+#: inc/class-job.php:1693
 msgid "Job finished with warnings in %s seconds. Please resolve them for correct execution."
 msgstr ""
 
-#: inc/class-job.php:1674, inc/class-page-jobs.php:1173
+#: inc/class-job.php:1681, inc/class-page-jobs.php:1173
 msgid "Job has ended with errors in %s seconds. You must resolve the errors for correct execution."
 msgstr ""
 
-#: inc/class-job.php:1765
+#: inc/class-job.php:1772
 msgid "SUCCESSFUL"
 msgstr ""
 
-#: inc/class-job.php:1767
+#: inc/class-job.php:1774
 msgid "WARNING"
 msgstr ""
 
-#: inc/class-job.php:1770
+#: inc/class-job.php:1777
 msgid "ERROR"
 msgstr ""
 
 #. translators: %1$s = Date, %2$s = job name, %3$s = job status.
-#: inc/class-job.php:1775
+#: inc/class-job.php:1782
 msgid "[%3$s] BackWPup log %1$s: %2$s"
 msgstr ""
 
-#: inc/class-job.php:1963
+#: inc/class-job.php:1970
 msgid "Restart after getting signal."
 msgstr ""
 
-#: inc/class-job.php:1958
+#: inc/class-job.php:1965
 msgid "Restart after %1$d seconds."
 msgstr ""
 
-#: inc/class-job.php:2174
+#: inc/class-job.php:2181
 msgid "Backup can't be started because it is not created!"
 msgstr ""
 
-#: inc/class-job.php:2181
+#: inc/class-job.php:2188
 msgid "Job restarts due to inactivity for more than 5 minutes."
 msgstr ""
 
-#: inc/class-job.php:2311
+#: inc/class-job.php:2318
 msgid "Step aborted: too many attempts!"
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2405
+#: inc/class-job.php:2426
 msgid "%d. Trying to create backup archive &hellip;"
 msgstr ""
 
 #. translators: %s: archive compression method.
-#: inc/class-job.php:2421
+#: inc/class-job.php:2442
 msgctxt "Archive compression method"
 msgid "Compressing files as %s. Please be patient, this may take a moment."
 msgstr ""
 
-#: inc/class-job.php:2435
+#: inc/class-job.php:2456
 msgid "Adding Extra files to Archive"
 msgstr ""
 
-#: inc/class-job.php:2452, inc/class-job.php:2552
+#: inc/class-job.php:2473, inc/class-job.php:2573
 msgid "Cannot create backup archive correctly. Aborting creation."
 msgstr ""
 
 #. translators: %s: folder name.
-#: inc/class-job.php:2469
+#: inc/class-job.php:2490
 msgid "After restart on folder: %s"
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2490
+#: inc/class-job.php:2511
 msgid "Archiving Folder: %s"
 msgstr ""
 
-#: inc/class-job.php:2567
+#: inc/class-job.php:2588
 msgid "Backup archive created."
 msgstr ""
 
 #. translators: %s: archive size.
-#: inc/class-job.php:2596
+#: inc/class-job.php:2617
 msgid "Archive size is %s."
 msgstr ""
 
-#: inc/class-job.php:2585
+#: inc/class-job.php:2606
 msgid "The Backup archive will be too large for file operations with this PHP Version. You might want to consider splitting the backup job in multiple jobs with less files each."
 msgstr ""
 
 #. translators: 1: number of files, 2: total size.
-#: inc/class-job.php:2606
+#: inc/class-job.php:2627
 msgid "%1$d Files with %2$s in Archive."
 msgstr ""
 
-#: inc/class-job.php:2650
+#: inc/class-job.php:2672
 msgid "No encryption key was provided. Aborting encryption."
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2661
+#: inc/class-job.php:2683
 msgid "%d. Trying to encrypt archive &hellip;"
 msgstr ""
 
-#: inc/class-job.php:2671
+#: inc/class-job.php:2693
 msgid "Cannot open the archive for reading. Aborting encryption."
 msgstr ""
 
-#: inc/class-job.php:2679
+#: inc/class-job.php:2701
 msgid "Cannot write the encrypted archive. Aborting encryption."
 msgstr ""
 
-#: inc/class-job.php:2700
+#: inc/class-job.php:2723
+msgid "The partially encrypted archive is smaller than expected. Aborting encryption."
+msgstr ""
+
+#: inc/class-job.php:2728
+msgid "Could not truncate the partially encrypted archive to resume encryption. Aborting encryption."
+msgstr ""
+
+#: inc/class-job.php:2735
+msgid "Could not read the last encrypted block to resume encryption. Aborting encryption."
+msgstr ""
+
+#: inc/class-job.php:2754
+msgid "Could not initialize encryptor: the stored encryption key is not valid for AES-256. Aborting encryption."
+msgstr ""
+
+#: inc/class-job.php:2760
 msgid "Could not initialize encryptor."
 msgstr ""
 
 #. translators: %s: encrypted data size.
-#: inc/class-job.php:2728
+#: inc/class-job.php:2788
 msgid "Encrypted %s of data."
 msgstr ""
 
-#: inc/class-job.php:2736
+#: inc/class-job.php:2796
 msgid "Unable to delete unencrypted archive."
 msgstr ""
 
-#: inc/class-job.php:2744
+#: inc/class-job.php:2804
 msgid "Unable to rename encrypted archive."
 msgstr ""
 
-#: inc/class-job.php:2750
+#: inc/class-job.php:2810
 msgid "Archive has been successfully encrypted."
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2798
+#: inc/class-job.php:2858
 msgctxt "Folder name"
 msgid "Folder %s does not exist"
 msgstr ""
 
 #. translators: %s: folder path.
-#: inc/class-job.php:2811
+#: inc/class-job.php:2871
 msgctxt "Folder name"
 msgid "Folder %s is not readable"
 msgstr ""
 
 #. translators: %s: file path and size.
-#: inc/class-job.php:2871
+#: inc/class-job.php:2931
 msgid "File size of “%s” cannot be retrieved. File might be too large and will not be added to queue."
 msgstr ""
 
-#: inc/class-job.php:2860
+#: inc/class-job.php:2920
 msgid "File \"%s\" is not readable!"
 msgstr ""
 
-#: inc/class-job.php:2851
+#: inc/class-job.php:2911
 msgid "Link \"%s\" not following."
 msgstr ""
 
 #. translators: %d: attempt number.
-#: inc/class-job.php:2975
+#: inc/class-job.php:3035
 msgid "%d. Trying to generate a manifest file&#160;&hellip;"
 msgstr ""
 
-#: inc/class-job.php:3048
+#: inc/class-job.php:3108
 msgid "You may have noticed the manifest.json file in this archive."
 msgstr ""
 
-#: inc/class-job.php:3049
+#: inc/class-job.php:3109
 msgid "manifest.json might be needed for later restoring a backup from this archive."
 msgstr ""
 
-#: inc/class-job.php:3053
+#: inc/class-job.php:3113
 msgid "Please leave manifest.json untouched and in place. Otherwise it is safe to be ignored."
 msgstr ""
 
 #. translators: %s: file size.
-#: inc/class-job.php:3069
+#: inc/class-job.php:3129
 msgid "Added manifest.json file with %1$s to backup file list."
 msgstr ""
 
-#: inc/class-job.php:3098
+#: inc/class-job.php:3158
 msgid "Wrong BackWPup JobID"
 msgstr ""
 
-#: inc/class-job.php:3111
+#: inc/class-job.php:3171
 msgid "A BackWPup job is already running"
 msgstr ""
 
-#: inc/class-job.php:3265
+#: inc/class-job.php:3325
 msgctxt "SIGHUP: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Hangup detected on controlling terminal or death of controlling process"
 msgstr ""
 
-#: inc/class-job.php:3273
+#: inc/class-job.php:3333
 msgctxt "SIGINT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Interrupt from keyboard"
 msgstr ""
 
-#: inc/class-job.php:3281
+#: inc/class-job.php:3341
 msgctxt "SIGQUIT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Quit from keyboard"
 msgstr ""
 
-#: inc/class-job.php:3289
+#: inc/class-job.php:3349
 msgctxt "SIGILL: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Illegal Instruction"
 msgstr ""
 
-#: inc/class-job.php:3297
+#: inc/class-job.php:3357
 msgctxt "SIGABRT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Abort signal from abort(3)"
 msgstr ""
 
-#: inc/class-job.php:3305
+#: inc/class-job.php:3365
 msgctxt "SIGBUS: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Bus error (bad memory access)"
 msgstr ""
 
-#: inc/class-job.php:3313
+#: inc/class-job.php:3373
 msgctxt "SIGFPE: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Floating point exception"
 msgstr ""
 
-#: inc/class-job.php:3321
+#: inc/class-job.php:3381
 msgctxt "SIGSEGV: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Invalid memory reference"
 msgstr ""
 
-#: inc/class-job.php:3329
+#: inc/class-job.php:3389
 msgctxt "SIGTERM: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Termination signal"
 msgstr ""
 
-#: inc/class-job.php:3337
+#: inc/class-job.php:3397
 msgctxt "SIGSTKFLT: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Stack fault on coprocessor"
 msgstr ""
 
-#: inc/class-job.php:3345
+#: inc/class-job.php:3405
 msgctxt "SIGUSR1: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "User-defined signal 1"
 msgstr ""
 
-#: inc/class-job.php:3353
+#: inc/class-job.php:3413
 msgctxt "SIGUSR2: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "User-defined signal 2"
 msgstr ""
 
-#: inc/class-job.php:3361
+#: inc/class-job.php:3421
 msgctxt "SIGURG: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Urgent condition on socket"
 msgstr ""
 
-#: inc/class-job.php:3369
+#: inc/class-job.php:3429
 msgctxt "SIGXCPU: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "CPU time limit exceeded"
 msgstr ""
 
-#: inc/class-job.php:3377
+#: inc/class-job.php:3437
 msgctxt "SIGXFSZ: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "File size limit exceeded"
 msgstr ""
 
-#: inc/class-job.php:3385
+#: inc/class-job.php:3445
 msgctxt "SIGPWR: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Power failure"
 msgstr ""
 
-#: inc/class-job.php:3393
+#: inc/class-job.php:3453
 msgctxt "SIGSYS: Please see http://man7.org/linux/man-pages/man7/signal.7.html for details"
 msgid "Bad argument to routine"
 msgstr ""
 
 #. translators: 1: signal name, 2: signal description.
-#: inc/class-job.php:3407
+#: inc/class-job.php:3467
 msgid "Signal \"%1$s\" (%2$s) is sent to script!"
 msgstr ""
 
 #. translators: %s: system error.
-#: inc/class-job.php:3451, inc/class-job.php:3471
+#: inc/class-job.php:3511, inc/class-job.php:3531
 msgid "System: %s"
 msgstr ""
 
 #. translators: 1: exception class, 2: exception message.
-#: inc/class-job.php:3491
+#: inc/class-job.php:3551
 msgid "Exception caught in %1$s: %2$s"
 msgstr ""
 
-#: inc/class-job.php:3695, inc/class-page-jobs.php:567
+#: inc/class-job.php:3755, inc/class-page-jobs.php:567
 msgid "Copy of"
 msgstr ""
 
@@ -1869,7 +1865,7 @@ msgstr ""
 msgid "all"
 msgstr ""
 
-#: inc/class-jobtype-dbdump.php:83, inc/class-jobtype-wpexp.php:91, inc/class-jobtype-wpplugin.php:59, inc/class-page-backwpup.php:333, inc/class-page-backwpup.php:424, inc/class-page-settings.php:1035, inc/Pro/class-jobtype-dbdump.php:172
+#: inc/class-jobtype-dbdump.php:83, inc/class-jobtype-wpexp.php:91, inc/class-jobtype-wpplugin.php:59, inc/class-page-backwpup.php:333, inc/class-page-backwpup.php:424, inc/class-page-settings.php:1019, inc/Pro/class-jobtype-dbdump.php:172
 msgid "none"
 msgstr ""
 
@@ -2158,7 +2154,7 @@ msgstr ""
 msgid "Files & Database"
 msgstr ""
 
-#: inc/class-message-box.php:101, views/notice/legacy_disabled_tasks.php:7, views/notice/notice_5_2.php:7, views/notice/notice_5_2_2.php:7, views/notice/notice_data_corrupted.php:7, views/notice/notice_mcp_adapter_migration.php:18, views/notice/notice_missing_curl.php:7, views/notice/notice_tracking_opt_in.php:7, views/notice/notice_upgrade_to_pro.php:41, views/notice/stale_restore_files.php:21
+#: inc/class-message-box.php:101, views/notice/legacy_disabled_tasks.php:7, views/notice/notice_5_2.php:7, views/notice/notice_5_2_2.php:7, views/notice/notice_archive_encryption_disabled.php:7, views/notice/notice_data_corrupted.php:7, views/notice/notice_legacy_encryption_key.php:7, views/notice/notice_mcp_adapter_migration.php:18, views/notice/notice_missing_curl.php:7, views/notice/notice_tracking_opt_in.php:7, views/notice/notice_upgrade_to_pro.php:41, views/notice/stale_restore_files.php:21
 msgid "Dismiss"
 msgstr ""
 
@@ -2484,7 +2480,7 @@ msgstr ""
 msgid "Automatic updates"
 msgstr ""
 
-#: inc/class-page-about.php:724, inc/class-page-settings.php:78, inc/class-page-settings.php:1245
+#: inc/class-page-about.php:724, inc/class-page-settings.php:78, inc/class-page-settings.php:1229
 msgid "https://backwpup.com/?utm_source=backwpup_plugin&utm_medium=plugin&utm_campaign=in_product&utm_content=upgrade_cta_plugin"
 msgstr ""
 
@@ -3585,272 +3581,272 @@ msgstr ""
 msgid "Loaded PHP Extensions:"
 msgstr ""
 
-#: inc/class-page-settings.php:459
+#: inc/class-page-settings.php:443
 msgid "Settings reset to default"
 msgstr ""
 
-#: inc/class-page-settings.php:593
+#: inc/class-page-settings.php:577
 msgid "Settings saved"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: inc/class-page-settings.php:609
+#: inc/class-page-settings.php:593
 msgid "%s &rsaquo; Settings"
 msgstr ""
 
-#: inc/class-page-settings.php:616, parts/sidebar/advanced-settings.php:24
+#: inc/class-page-settings.php:600, parts/sidebar/advanced-settings.php:24
 msgid "Jobs"
 msgstr ""
 
-#: inc/class-page-settings.php:618, parts/sidebar/advanced-settings.php:71, pro/parts/sidebar/settings-encryption.php:14
+#: inc/class-page-settings.php:602, parts/sidebar/advanced-settings.php:71, pro/parts/sidebar/settings-encryption.php:14
 msgid "Encryption"
 msgstr ""
 
-#: inc/class-page-settings.php:621, parts/sidebar/advanced-settings.php:48
+#: inc/class-page-settings.php:605, parts/sidebar/advanced-settings.php:48
 msgid "Network"
 msgstr ""
 
-#: inc/class-page-settings.php:622
+#: inc/class-page-settings.php:606
 msgid "API Keys"
 msgstr ""
 
-#: inc/class-page-settings.php:623
+#: inc/class-page-settings.php:607
 msgid "Information"
 msgstr ""
 
-#: inc/class-page-settings.php:625, parts/sidebar/advanced-settings.php:62
+#: inc/class-page-settings.php:609, parts/sidebar/advanced-settings.php:62
 msgid "License"
 msgstr ""
 
-#: inc/class-page-settings.php:647
+#: inc/class-page-settings.php:631
 msgid "Every time BackWPup runs a backup job, a log file is being generated. Choose where to store your log files and how many of them."
 msgstr ""
 
-#: inc/class-page-settings.php:657, parts/sidebar/settings-logs.php:50
+#: inc/class-page-settings.php:641, parts/sidebar/settings-logs.php:50
 msgid "Log file folder"
 msgstr ""
 
 #. translators: %s: WordPress content directory path.
-#: inc/class-page-settings.php:673
+#: inc/class-page-settings.php:657
 msgid "You can use absolute or relative path! Relative path is relative to %s."
 msgstr ""
 
-#: inc/class-page-settings.php:692
+#: inc/class-page-settings.php:676
 msgid "Maximum log files"
 msgstr ""
 
-#: inc/class-page-settings.php:704
+#: inc/class-page-settings.php:688
 msgid "Maximum log files in folder."
 msgstr ""
 
-#: inc/class-page-settings.php:708, inc/class-page-settings.php:713
+#: inc/class-page-settings.php:692, inc/class-page-settings.php:697
 msgid "Logging Level"
 msgstr ""
 
-#: inc/class-page-settings.php:725
+#: inc/class-page-settings.php:709
 msgid "Normal (translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:733
+#: inc/class-page-settings.php:717
 msgid "Normal (not translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:741
+#: inc/class-page-settings.php:725
 msgid "Debug (translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:749
+#: inc/class-page-settings.php:733
 msgid "Debug (not translated)"
 msgstr ""
 
-#: inc/class-page-settings.php:754
+#: inc/class-page-settings.php:738
 msgid "Debug log has much more information than normal logs. It is for support and should be handled carefully. For support is the best to use a not translated log file. Usage of not translated logs can reduce the PHP memory usage too."
 msgstr ""
 
-#: inc/class-page-settings.php:770
+#: inc/class-page-settings.php:754
 msgid "There are a couple of general options for backup jobs. Set them here."
 msgstr ""
 
-#: inc/class-page-settings.php:780, parts/sidebar/settings-jobs.php:60
+#: inc/class-page-settings.php:764, parts/sidebar/settings-jobs.php:60
 msgid "Maximum number of retries for job steps"
 msgstr ""
 
-#: inc/class-page-settings.php:789
+#: inc/class-page-settings.php:773
 msgid "Maximum script execution time"
 msgstr ""
 
-#: inc/class-page-settings.php:794
+#: inc/class-page-settings.php:778
 msgid "Maximum PHP Script execution time"
 msgstr ""
 
-#: inc/class-page-settings.php:800
+#: inc/class-page-settings.php:784
 msgid "seconds."
 msgstr ""
 
-#: inc/class-page-settings.php:804
+#: inc/class-page-settings.php:788
 msgid "Job will restart before hitting maximum execution time. Restarts will be disabled on CLI usage. If <code>ALTERNATE_WP_CRON</code> has been defined, WordPress Cron will be used for restarts, so it can take a while. 0 means no maximum."
 msgstr ""
 
-#: inc/class-page-settings.php:819
+#: inc/class-page-settings.php:803
 msgid "Key to start jobs externally with an URL"
 msgstr ""
 
-#: inc/class-page-settings.php:832, parts/sidebar/settings-jobs.php:88
+#: inc/class-page-settings.php:816, parts/sidebar/settings-jobs.php:88
 msgid "Will be used to protect job starts from unauthorized person."
 msgstr ""
 
-#: inc/class-page-settings.php:841, inc/class-page-settings.php:846, parts/sidebar/settings-jobs.php:103
+#: inc/class-page-settings.php:825, inc/class-page-settings.php:830, parts/sidebar/settings-jobs.php:103
 msgid "Reduce server load"
 msgstr ""
 
-#: inc/class-page-settings.php:858
+#: inc/class-page-settings.php:842
 msgid "disabled"
 msgstr ""
 
-#: inc/class-page-settings.php:866
+#: inc/class-page-settings.php:850
 msgid "minimum"
 msgstr ""
 
-#: inc/class-page-settings.php:874
+#: inc/class-page-settings.php:858
 msgid "medium"
 msgstr ""
 
-#: inc/class-page-settings.php:882
+#: inc/class-page-settings.php:866
 msgid "maximum"
 msgstr ""
 
-#: inc/class-page-settings.php:887, parts/sidebar/settings-jobs.php:112
+#: inc/class-page-settings.php:871, parts/sidebar/settings-jobs.php:112
 msgid "This adds short pauses to the process. Can be used to reduce the CPU load."
 msgstr ""
 
-#: inc/class-page-settings.php:897
+#: inc/class-page-settings.php:881
 msgid "Empty output on working"
 msgstr ""
 
-#: inc/class-page-settings.php:903, inc/class-page-settings.php:920
+#: inc/class-page-settings.php:887, inc/class-page-settings.php:904
 msgid "Enable an empty Output on backup working."
 msgstr ""
 
-#: inc/class-page-settings.php:924
+#: inc/class-page-settings.php:908
 msgid "This do an empty output on job working. This can help in some situations or can break the working. You must test it."
 msgstr ""
 
-#: inc/class-page-settings.php:934
+#: inc/class-page-settings.php:918
 msgid "Windows IIS compatibility"
 msgstr ""
 
-#: inc/class-page-settings.php:940, inc/class-page-settings.php:956
+#: inc/class-page-settings.php:924, inc/class-page-settings.php:940
 msgid "Enable compatibility with IIS on Windows."
 msgstr ""
 
-#: inc/class-page-settings.php:961
+#: inc/class-page-settings.php:945
 msgid "There is a PHP bug (<a href=\"https://bugs.php.net/43817\">bug #43817</a>), which is triggered on some versions of Windows and IIS. Checking this box will enable a workaround for that bug. Only enable if you are getting errors about &ldquo;Permission denied&rdquo; in your logs."
 msgstr ""
 
 #. translators: %s: wp-cron.php URL.
-#: inc/class-page-settings.php:989
+#: inc/class-page-settings.php:973
 msgid "Authentication for <code>%s</code>"
 msgstr ""
 
-#: inc/class-page-settings.php:998
+#: inc/class-page-settings.php:982
 msgid "If you protected your blog with HTTP basic authentication (.htaccess), or you use a Plugin to secure wp-cron.php, then use the authentication methods below."
 msgstr ""
 
-#: inc/class-page-settings.php:1018, inc/class-page-settings.php:1023, parts/sidebar/settings-network.php:60
+#: inc/class-page-settings.php:1002, inc/class-page-settings.php:1007, parts/sidebar/settings-network.php:60
 msgid "Authentication method"
 msgstr ""
 
-#: inc/class-page-settings.php:1043
+#: inc/class-page-settings.php:1027
 msgid "Basic auth"
 msgstr ""
 
-#: inc/class-page-settings.php:1051
+#: inc/class-page-settings.php:1035
 msgid "WordPress User"
 msgstr ""
 
-#: inc/class-page-settings.php:1059
+#: inc/class-page-settings.php:1043
 msgid "Query argument"
 msgstr ""
 
-#: inc/class-page-settings.php:1075, parts/sidebar/parts/network-basic-authentication.php:21
+#: inc/class-page-settings.php:1059, parts/sidebar/parts/network-basic-authentication.php:21
 msgid "Basic Auth Username:"
 msgstr ""
 
-#: inc/class-page-settings.php:1103, parts/sidebar/parts/network-basic-authentication.php:30
+#: inc/class-page-settings.php:1087, parts/sidebar/parts/network-basic-authentication.php:30
 msgid "Basic Auth Password:"
 msgstr ""
 
-#: inc/class-page-settings.php:1127, inc/class-page-settings.php:1132, parts/sidebar/parts/network-user-authentication.php:32
+#: inc/class-page-settings.php:1111, inc/class-page-settings.php:1116, parts/sidebar/parts/network-user-authentication.php:32
 msgid "Select WordPress User"
 msgstr ""
 
-#: inc/class-page-settings.php:1173, parts/sidebar/parts/network-query-argument-authentication.php:21
+#: inc/class-page-settings.php:1157, parts/sidebar/parts/network-query-argument-authentication.php:21
 msgid "Query arg key=value:"
 msgstr ""
 
-#: inc/class-page-settings.php:1205
+#: inc/class-page-settings.php:1189
 msgid "Experiencing an issue and need to contact BackWPup support? Click the link below to get debug information you can send to us."
 msgstr ""
 
-#: inc/class-page-settings.php:1215, inc/class-page-settings.php:1331
+#: inc/class-page-settings.php:1199, inc/class-page-settings.php:1315
 msgid "Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1221
+#: inc/class-page-settings.php:1205
 msgid "Get Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1229
+#: inc/class-page-settings.php:1213
 msgid "You will find debug information below. Click the button to copy the debug info to send to support."
 msgstr ""
 
-#: inc/class-page-settings.php:1238
+#: inc/class-page-settings.php:1222
 msgid "<strong>Note</strong>: Would you like faster, more streamlined support? Pro users can contact BackWPup from right within the plugin."
 msgstr ""
 
-#: inc/class-page-settings.php:1246
+#: inc/class-page-settings.php:1230
 msgid "Get Pro"
 msgstr ""
 
-#: inc/class-page-settings.php:1259
+#: inc/class-page-settings.php:1243
 msgid "Copy Debug Info"
 msgstr ""
 
-#: inc/class-page-settings.php:1266
+#: inc/class-page-settings.php:1250
 msgid "Debug info copied to clipboard."
 msgstr ""
 
-#: inc/class-page-settings.php:1277
+#: inc/class-page-settings.php:1261
 msgid "Could not copy debug info. You can simply press ctrl+C to copy it."
 msgstr ""
 
-#: inc/class-page-settings.php:1340, inc/class-page-settings.php:1344
+#: inc/class-page-settings.php:1324, inc/class-page-settings.php:1328
 msgid "Setting"
 msgstr ""
 
-#: inc/class-page-settings.php:1340, inc/class-page-settings.php:1344
+#: inc/class-page-settings.php:1324, inc/class-page-settings.php:1328
 msgid "Value"
 msgstr ""
 
-#: inc/class-page-settings.php:1364
+#: inc/class-page-settings.php:1348
 msgid "Save Changes"
 msgstr ""
 
-#: inc/class-page-settings.php:1374
+#: inc/class-page-settings.php:1358
 msgid "Reset all settings to default"
 msgstr ""
 
 #. translators: %s: Error message.
-#: inc/class-page-settings.php:1411
+#: inc/class-page-settings.php:1395
 msgid "Error testing authentication: $s"
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: inc/class-page-settings.php:1422
+#: inc/class-page-settings.php:1406
 msgid "Unexpected HTTP status code \"%d\" while testing authentication."
 msgstr ""
 
-#: inc/class-page-settings.php:1417
+#: inc/class-page-settings.php:1401
 msgid "The Basic Auth username or password is incorrect."
 msgstr ""
 
@@ -5237,7 +5233,7 @@ msgstr ""
 msgid "Exclusion Settings"
 msgstr ""
 
-#: parts/modal/exclude-files-core.php:51, parts/modal/exclude-files-plugins.php:43, parts/modal/exclude-files-root.php:37, parts/modal/exclude-files-themes.php:42, parts/modal/exclude-files-uploads.php:53, parts/modal/exclude-files-wp-content.php:42, parts/sidebar/edit-title.php:47, parts/sidebar/settings-jobs.php:184, parts/sidebar/settings-logs.php:158, parts/sidebar/settings-network.php:117, pro/parts/sidebar/settings-encryption.php:210
+#: parts/modal/exclude-files-core.php:51, parts/modal/exclude-files-plugins.php:43, parts/modal/exclude-files-root.php:37, parts/modal/exclude-files-themes.php:42, parts/modal/exclude-files-uploads.php:53, parts/modal/exclude-files-wp-content.php:42, parts/sidebar/edit-title.php:47, parts/sidebar/settings-jobs.php:184, parts/sidebar/settings-logs.php:158, parts/sidebar/settings-network.php:117, pro/parts/sidebar/settings-encryption.php:212
 msgid "Save"
 msgstr ""
 
@@ -6000,6 +5996,14 @@ msgstr ""
 msgid "You can now deselect the default Website Server as a storage destination. We’ve fixed Google Drive & Dropbox storage issues, the sidebar not clickable error, and reduced plugin size, among other improvements for a stable BackWPup experience."
 msgstr ""
 
+#: views/notice/notice_archive_encryption_disabled.php:6
+msgid "Archive encryption is disabled: BackWPup Pro is not active"
+msgstr ""
+
+#: views/notice/notice_archive_encryption_disabled.php:10
+msgid "Archive encryption is turned on, but it requires BackWPup Pro, which is not active. New backups will be stored without encryption until Pro is reactivated."
+msgstr ""
+
 #: views/notice/notice_data_corrupted.php:6
 msgid "Your data is corrupted"
 msgstr ""
@@ -6019,6 +6023,15 @@ msgid ""
 "Debug logging is currently enabled for BackWPup. This mode is intended for troubleshooting purposes only and should not be left on during normal operation.\n"
 "Be aware that log files may contain sensitive information, such as file paths, database details, and server configuration data. Make sure log files are stored securely and deleted once they are no longer needed.\n"
 "Debug logging will automatically disable itself after %1$d backup runs. If your issue is resolved, it is recommended to turn it off manually right away."
+msgstr ""
+
+#: views/notice/notice_legacy_encryption_key.php:6
+msgid "Your encryption key is too short for your encrypted backups to run"
+msgstr ""
+
+#. translators: %1$s = opening tag, %2$s = closing tag.
+#: views/notice/notice_legacy_encryption_key.php:12
+msgid "BackWPup now requires a 64-character (32-byte) encryption key for AES-256. The key currently stored in your %1$sEncryption settings%2$s is shorter, so every encrypted backup job will fail. Generate and save a new 64-character key to fix this — note that backups made with the old key will need the old key to be decrypted."
 msgstr ""
 
 #: views/notice/notice_mcp_adapter_migration.php:16
@@ -6219,100 +6232,140 @@ msgstr ""
 msgid "Successfully validated asymmetric keys."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:23
+#: inc/Pro/Settings/EncryptionSettingsView.php:19
+msgid "Public key is valid."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:20
+msgid "Public key is invalid."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:21
+msgid "Please enter your private key."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:22
+msgid "Please enter a public key first, or generate a key pair."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:26
+msgid "Please download the private key before continuing. If you do not save it locally, you cannot decrypt your backups later."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:30
+msgid "Please download the key before continuing. If you do not save it locally, you cannot decrypt your backups later."
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:34
+msgid "Generating a new key replaces the current one. This will affect your ability to restore existing backups: unless you already downloaded and safely stored the current key, backups made with it can no longer be decrypted or restored. Continue?"
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:38
+msgid "Generating a new key pair replaces the current one. This will affect your ability to restore existing backups: unless you already downloaded and safely stored the current private key, backups made with it can no longer be decrypted or restored. Continue?"
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:42
+msgid "Generate New Key"
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingsView.php:57
 msgid "Encryption Type"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:31, pro/parts/sidebar/settings-encryption.php:132
+#: inc/Pro/Settings/EncryptionSettingsView.php:65, pro/parts/sidebar/settings-encryption.php:132
 msgid "Encryption Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:60, pro/parts/sidebar/settings-encryption.php:73
+#: inc/Pro/Settings/EncryptionSettingsView.php:94, pro/parts/sidebar/settings-encryption.php:73
 msgid "Symmetric (public key only)"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:66, pro/parts/sidebar/settings-encryption.php:81
-msgid "Generate a single unique 256-bit key. This is a one time option, key cannot be changed and new keys cannot be created."
+#: inc/Pro/Settings/EncryptionSettingsView.php:100, pro/parts/sidebar/settings-encryption.php:81
+msgid "Generate a single unique 256-bit key. You can generate a new key later, but you must download and keep the current one if you want to decrypt backups made with it."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:77
+#: inc/Pro/Settings/EncryptionSettingsView.php:111
 msgid "Note: Download the encryption key to be able to restore the backups using the standalone application."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:96, pro/parts/sidebar/settings-encryption.php:99
+#: inc/Pro/Settings/EncryptionSettingsView.php:130, pro/parts/sidebar/settings-encryption.php:99
 msgid "Asymmetric (public and private key)"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:100, pro/parts/sidebar/settings-encryption.php:107
+#: inc/Pro/Settings/EncryptionSettingsView.php:134, pro/parts/sidebar/settings-encryption.php:107
 msgid "Generate a RSA public/private key pair (more secure)."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:104
+#: inc/Pro/Settings/EncryptionSettingsView.php:138
 msgid "You can create as many key pairs as you want, but they will override the previous one.”"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:114
+#: inc/Pro/Settings/EncryptionSettingsView.php:148
 msgid "Note: You will be asked to download the keys for safe storage. The plugin does not keep a copy of the private key, so if you lose this, your data cannot be decrypted!"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:126
+#: inc/Pro/Settings/EncryptionSettingsView.php:160
 msgid "You can also <strong>Validate</strong> that you have the correct private key for the given public key."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:164, pro/parts/sidebar/settings-encryption.php:152
+#: inc/Pro/Settings/EncryptionSettingsView.php:200, pro/parts/sidebar/settings-encryption.php:152
 msgid "Generate Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:173, pro/parts/sidebar/settings-encryption.php:160
+#: inc/Pro/Settings/EncryptionSettingsView.php:211, pro/parts/sidebar/settings-encryption.php:162
 msgid "Download Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:193, pro/parts/sidebar/settings-encryption.php:184
+#: inc/Pro/Settings/EncryptionSettingsView.php:231, pro/parts/sidebar/settings-encryption.php:186
 msgid "Generate Key Pair"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:200, inc/Pro/Settings/EncryptionSettingsView.php:236, pro/parts/sidebar/settings-encryption.php:193, pro/parts/sidebar/settings-encryption.php:239
+#: inc/Pro/Settings/EncryptionSettingsView.php:238, inc/Pro/Settings/EncryptionSettingsView.php:274, pro/parts/sidebar/settings-encryption.php:195, pro/parts/sidebar/settings-encryption.php:241
 msgid "Validate"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:216, pro/parts/sidebar/settings-encryption.php:221
+#: inc/Pro/Settings/EncryptionSettingsView.php:254, pro/parts/sidebar/settings-encryption.php:223
 msgid "Enter your private key below to verify it will work with the provided public key."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:223, pro/parts/sidebar/settings-encryption.php:227
+#: inc/Pro/Settings/EncryptionSettingsView.php:261, pro/parts/sidebar/settings-encryption.php:229
 msgid "The private key will not be stored, so you must still securely store it yourself."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:231, inc/Pro/Settings/EncryptionSettingsView.php:268, pro/parts/sidebar/settings-encryption.php:234, pro/parts/sidebar/settings-encryption.php:263
+#: inc/Pro/Settings/EncryptionSettingsView.php:269, inc/Pro/Settings/EncryptionSettingsView.php:306, pro/parts/sidebar/settings-encryption.php:236, pro/parts/sidebar/settings-encryption.php:265
 msgid "Private Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:250, pro/parts/sidebar/settings-encryption.php:245
+#: inc/Pro/Settings/EncryptionSettingsView.php:288, pro/parts/sidebar/settings-encryption.php:247
 msgid "Your keys are being generated. Please hold on &hellip;"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:256, pro/parts/sidebar/settings-encryption.php:251
+#: inc/Pro/Settings/EncryptionSettingsView.php:294, pro/parts/sidebar/settings-encryption.php:253
 msgid "Public Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:263, pro/parts/sidebar/settings-encryption.php:258
+#: inc/Pro/Settings/EncryptionSettingsView.php:301, pro/parts/sidebar/settings-encryption.php:260
 msgid "Download Public Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:275, pro/parts/sidebar/settings-encryption.php:270
+#: inc/Pro/Settings/EncryptionSettingsView.php:313, pro/parts/sidebar/settings-encryption.php:272
 msgid "Download Private Key"
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:282, pro/parts/sidebar/settings-encryption.php:277
+#: inc/Pro/Settings/EncryptionSettingsView.php:320, pro/parts/sidebar/settings-encryption.php:279
 msgid "Please download at least the private key you entered above. The plugin will not store this key, and without it your backups cannot be decrypted."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:289, pro/parts/sidebar/settings-encryption.php:283
+#: inc/Pro/Settings/EncryptionSettingsView.php:327, pro/parts/sidebar/settings-encryption.php:285
 msgid "Click the button below to use the generated keys."
 msgstr ""
 
-#: inc/Pro/Settings/EncryptionSettingsView.php:293, pro/parts/sidebar/settings-encryption.php:287
+#: inc/Pro/Settings/EncryptionSettingsView.php:331, pro/parts/sidebar/settings-encryption.php:289
 msgid "Use These Keys"
+msgstr ""
+
+#: inc/Pro/Settings/EncryptionSettingUpdater.php:80
+msgid "The encryption key must be exactly 64 hexadecimal characters. It was not saved."
 msgstr ""
 
 #: parts/sidebar/dropbox-parts/api-connexion.php:19, parts/sidebar/sugar-sync-parts/api-connexion.php:15, pro/parts/sidebar/storage-GDRIVE.php:79, pro/parts/sidebar/storage-ONEDRIVE.php:65, pro/parts/sidebar/hidrive-parts/api-connexion.php:20

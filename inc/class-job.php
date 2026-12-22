@@ -516,11 +516,18 @@ class BackWPup_Job {
 				$this->steps_data['CREATE_ARCHIVE']['STEP_TRY']      = 0;
 				$this->steps_data['CREATE_ARCHIVE']['SAVE_STEP_TRY'] = 0;
 				// Encrypt archive.
-				if ( get_option( 'backwpup_archiveencryption' ) ) {
-					$this->steps_todo[]                                   = 'ENCRYPT_ARCHIVE';
-					$this->steps_data['ENCRYPT_ARCHIVE']['NAME']          = __( 'Encrypts the archive', 'backwpup' );
-					$this->steps_data['ENCRYPT_ARCHIVE']['STEP_TRY']      = 0;
-					$this->steps_data['ENCRYPT_ARCHIVE']['SAVE_STEP_TRY'] = 0;
+				if ( get_site_option( 'backwpup_archiveencryption' ) ) {
+					if ( class_exists( \BackWPup_Pro::class, false ) ) {
+						$this->steps_todo[]                                   = 'ENCRYPT_ARCHIVE';
+						$this->steps_data['ENCRYPT_ARCHIVE']['NAME']          = __( 'Encrypts the archive', 'backwpup' );
+						$this->steps_data['ENCRYPT_ARCHIVE']['STEP_TRY']      = 0;
+						$this->steps_data['ENCRYPT_ARCHIVE']['SAVE_STEP_TRY'] = 0;
+					} else {
+						$this->log(
+							__( 'Archive encryption is configured but BackWPup Pro is not active; this backup will be stored without encryption.', 'backwpup' ),
+							E_USER_WARNING
+						);
+					}
 				}
 			}
 			// Add destinations.
@@ -2309,6 +2316,20 @@ class BackWPup_Job {
 			while ( true ) {
 				if ( $this->steps_data[ $this->step_working ]['STEP_TRY'] >= get_site_option( 'backwpup_cfg_jobstepretry' ) ) {
 					$this->log( __( 'Step aborted: too many attempts!', 'backwpup' ), E_USER_ERROR );
+					if ( 'ENCRYPT_ARCHIVE' === $this->step_working ) {
+						// Encryption could not be completed: remove the plaintext archive and any partial
+						// encrypted file so the job leaves nothing unencrypted behind, then abort.
+						if ( is_file( $this->backup_folder . $this->backup_file ) ) {
+							@unlink( $this->backup_folder . $this->backup_file ); //phpcs:ignore
+						}
+						if ( ! empty( $this->steps_data[ $this->step_working ]['encrypted_filename'] )
+							&& is_file( $this->steps_data[ $this->step_working ]['encrypted_filename'] )
+						) {
+							@unlink( $this->steps_data[ $this->step_working ]['encrypted_filename'] ); //phpcs:ignore
+						}
+						$this->end();
+						break 2;
+					}
 					$this->temp          = [];
 					$this->steps_done[]  = $this->step_working;
 					$this->substeps_done = 0;
@@ -2635,14 +2656,15 @@ class BackWPup_Job {
 
 		if ( ! isset( $this->steps_data[ $this->step_working ]['key'] ) ) {
 			$this->steps_data[ $this->step_working ]['OutFilePos'] = 0;
-			$this->steps_data[ $this->step_working ]['aesIv']      = \phpseclib3\Crypt\Random::string( 16 );
+			// Base64-encoded: raw binary bytes don't survive the wp_json_encode() round-trip in write_running_file().
+			$this->steps_data[ $this->step_working ]['aesIv'] = Base64::encode( \phpseclib3\Crypt\Random::string( 16 ) );
 			switch ( $encryption_type ) {
 				case self::ENCRYPTION_SYMMETRIC:
-					$this->steps_data[ $this->step_working ]['key'] = pack( 'H*', get_site_option( 'backwpup_cfg_encryptionkey' ) );
+					$this->steps_data[ $this->step_working ]['key'] = Base64::encode( pack( 'H*', BackWPup::symmetric_encryption_key() ) );
 					break;
 
 				case self::ENCRYPTION_ASYMMETRIC:
-					$this->steps_data[ $this->step_working ]['key'] = \phpseclib3\Crypt\Random::string( 32 );
+					$this->steps_data[ $this->step_working ]['key'] = Base64::encode( \phpseclib3\Crypt\Random::string( 32 ) );
 					break;
 			}
 
@@ -2681,19 +2703,57 @@ class BackWPup_Job {
 			return false;
 		}
 
-		$encryptor = null;
-		$key       = $this->steps_data[ $this->step_working ]['key'];
-		$aes_iv    = $this->steps_data[ $this->step_working ]['aesIv'];
+		$encryptor    = null;
+		$key          = Base64::decode( $this->steps_data[ $this->step_working ]['key'] );
+		$aes_iv       = Base64::decode( $this->steps_data[ $this->step_working ]['aesIv'] );
+		$out_file_pos = $this->steps_data[ $this->step_working ]['OutFilePos'];
+		$effective_iv = $aes_iv;
+		if ( $out_file_pos > 0 ) {
+			// Resuming a stream interrupted by a job restart: AES-CBC chains each block off the
+			// previous one, so the new cipher must continue from the last ciphertext block
+			// actually written, not restart from the original IV (that would silently corrupt
+			// the first 16 bytes re-encrypted after every restart).
+			// A hard kill (timeout, OOM) can leave the file longer than the last saved
+			// OutFilePos, so truncate back to it before reading the chaining block. If
+			// the file is instead shorter (or missing, since 'a+' recreates it empty),
+			// ftruncate would pad it with NUL bytes and use a fake all-zero IV, so abort
+			// instead of resuming on data that no longer exists.
+			$out_file_stat = fstat( $file_out );
+			if ( false === $out_file_stat || $out_file_stat['size'] < $out_file_pos ) {
+				$this->log( __( 'The partially encrypted archive is smaller than expected. Aborting encryption.', 'backwpup' ), E_USER_ERROR );
 
-		switch ( $encryption_type ) {
-			case self::ENCRYPTION_SYMMETRIC:
-				$encryptor = new EncryptionStream( $aes_iv, $key, Utils::streamFor( $file_out ) );
-				break;
+				return false;
+			}
+			if ( ! ftruncate( $file_out, $out_file_pos ) ) {
+				$this->log( __( 'Could not truncate the partially encrypted archive to resume encryption. Aborting encryption.', 'backwpup' ), E_USER_ERROR );
 
-			case self::ENCRYPTION_ASYMMETRIC:
-				$rsa_pub_key = get_site_option( 'backwpup_cfg_publickey' );
-				$encryptor   = new EncryptionStream( $aes_iv, $key, Utils::streamFor( $file_out ), $rsa_pub_key );
-				break;
+				return false;
+			}
+			$seek_result = fseek( $file_out, $out_file_pos - EncryptionStream::BLOCK_SIZE );
+			$read_result = fread( $file_out, EncryptionStream::BLOCK_SIZE ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			if ( -1 === $seek_result || false === $read_result ) {
+				$this->log( __( 'Could not read the last encrypted block to resume encryption. Aborting encryption.', 'backwpup' ), E_USER_ERROR );
+
+				return false;
+			}
+			$effective_iv = $read_result;
+		}
+
+		try {
+			switch ( $encryption_type ) {
+				case self::ENCRYPTION_SYMMETRIC:
+					$encryptor = new EncryptionStream( $effective_iv, $key, Utils::streamFor( $file_out ) );
+					break;
+
+				case self::ENCRYPTION_ASYMMETRIC:
+					$rsa_pub_key = get_site_option( 'backwpup_cfg_publickey' );
+					$encryptor   = new EncryptionStream( $effective_iv, $key, Utils::streamFor( $file_out ), $rsa_pub_key );
+					break;
+			}
+		} catch ( \InvalidArgumentException $e ) {
+			$this->log( __( 'Could not initialize encryptor: the stored encryption key is not valid for AES-256. Aborting encryption.', 'backwpup' ), E_USER_ERROR );
+
+			return false;
 		}
 
 		if ( null === $encryptor ) {

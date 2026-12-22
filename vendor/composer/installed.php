@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'inpsyde/backwpup-pro',
-        'pretty_version' => '5.7.9',
-        'version' => '5.7.9.0',
-        'reference' => 'd555a01010a0287d5959332964dc71b301d9b0b3',
+        'pretty_version' => '5.7.10',
+        'version' => '5.7.10.0',
+        'reference' => '6e006d2bb75b9d97e9b1fffa4b7b479c90496ea5',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -101,9 +101,9 @@
             'dev_requirement' => false,
         ),
         'inpsyde/backwpup-pro' => array(
-            'pretty_version' => '5.7.9',
-            'version' => '5.7.9.0',
-            'reference' => 'd555a01010a0287d5959332964dc71b301d9b0b3',
+            'pretty_version' => '5.7.10',
+            'version' => '5.7.10.0',
+            'reference' => '6e006d2bb75b9d97e9b1fffa4b7b479c90496ea5',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

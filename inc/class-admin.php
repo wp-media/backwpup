@@ -369,23 +369,7 @@ final class BackWPup_Admin {
 		wp_localize_script(
 			'backwpuppagesettings-encryption',
 			'settingsEncryptionVariables',
-			[
-				'validPublicKey'           => esc_html__( 'Public key is valid.', 'backwpup' ),
-				'invalidPublicKey'         => esc_html__( 'Public key is invalid.', 'backwpup' ),
-				'privateKeyMissed'         => esc_html__( 'Please enter your private key.', 'backwpup' ),
-				'publicKeyMissed'          => esc_html__(
-					'Please enter a public key first, or generate a key pair.',
-					'backwpup'
-				),
-				'mustDownloadPrivateKey'   => esc_html__(
-					'Please download the private key before continuing. If you do not save it locally, you cannot decrypt your backups later.',
-					'backwpup'
-				),
-				'mustDownloadSymmetricKey' => esc_html__(
-					'Please download the key before continuing. If you do not save it locally, you cannot decrypt your backups later.',
-					'backwpup'
-				),
-			]
+			\Inpsyde\BackWPup\Pro\Settings\EncryptionSettingsView::js_l10n()
 		);
 	}
 

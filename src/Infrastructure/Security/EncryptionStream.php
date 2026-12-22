@@ -16,9 +16,9 @@ final class EncryptionStream implements StreamInterface
 
     public const TYPE_SYMMETRIC = 1;
     public const TYPE_ASYMMETRIC = 2;
+    public const BLOCK_SIZE = 16;
     private const HEADER = "\x42\x41\x43\x4b\x57\x50\x55\x50";
     private const VERSION = 2;
-    private const BLOCK_SIZE = 16;
 
     /**
      * @var AES
@@ -53,6 +53,14 @@ final class EncryptionStream implements StreamInterface
     /**
      * @psalm-param self::TYPE_* $type
      *
+     * @param string $aesIv  The AES-CBC chaining value to start from. For a fresh stream, this is
+     *                        the random IV also written in cleartext in the file header. When
+     *                        resuming a stream interrupted by a job restart, the caller passes the
+     *                        last 16 bytes of ciphertext already written instead, so encryption
+     *                        continues the same chain rather than restarting it; the header is
+     *                        never re-written on resume (see {@see EncryptionStream::writeHeader()}),
+     *                        so this value is only ever used as the chaining seed in that case.
+     *
      * @throws \RuntimeException If the IV cannot be generated
      */
     public function __construct(string $aesIv, string $key, StreamInterface $output, string $rsaPubKey = '')
@@ -61,7 +69,7 @@ final class EncryptionStream implements StreamInterface
         if ($rsaPubKey) {
             $this->type = self::TYPE_ASYMMETRIC;
         }
-        if (!$aesIv && strlen($aesIv) !== 16) {
+        if ($aesIv === '' || strlen($aesIv) !== self::BLOCK_SIZE) {
             throw new \InvalidArgumentException('Expected an IV with 16 chars for AES encryption');
         }
         $this->aesIv = $aesIv;
@@ -70,7 +78,7 @@ final class EncryptionStream implements StreamInterface
         $this->aesEncryptor->enableContinuousBuffer();
         $this->aesEncryptor->disablePadding();
         $this->aesEncryptor->setIV($this->aesIv);
-        if (!$key && strlen($key) !== 32) {
+        if ($key === '' || strlen($key) !== 32) {
             throw new \InvalidArgumentException('Expected an Key with min. 32 chars for AES encryption ');
         }
         $this->key = $key;

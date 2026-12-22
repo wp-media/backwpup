@@ -387,7 +387,7 @@ class BackWPup_Page_Editjob {
 
 		// Is encryption disabled?
 		$disable_encryption = true;
-		if ( ( 'symmetric' === get_site_option( 'backwpup_cfg_encryption' ) && get_site_option( 'backwpup_cfg_encryptionkey' ) )
+		if ( ( 'symmetric' === get_site_option( 'backwpup_cfg_encryption' ) && BackWPup::symmetric_encryption_key() )
 			|| ( 'asymmetric' === get_site_option( 'backwpup_cfg_encryption' ) && get_site_option( 'backwpup_cfg_publickey' ) )
 		) {
 			$disable_encryption = false;

@@ -10,7 +10,9 @@ use WPMedia\BackWPup\Admin\Notices\LicenseNoticeFactory;
 use WPMedia\BackWPup\Admin\Notices\Notices;
 use WPMedia\BackWPup\Admin\Notices\Notices\Notice52;
 use WPMedia\BackWPup\Admin\Notices\Notices\Notice522;
+use WPMedia\BackWPup\Admin\Notices\Notices\NoticeArchiveEncryptionDisabled;
 use WPMedia\BackWPup\Admin\Notices\Notices\NoticeDataCorrupted;
+use WPMedia\BackWPup\Admin\Notices\Notices\NoticeLegacyEncryptionKey;
 use WPMedia\BackWPup\Admin\Notices\Notices\NoticeMcpAdapterMigration;
 use WPMedia\BackWPup\Admin\Notices\Notices\NoticeStaleRestoreFiles;
 use WPMedia\BackWPup\Admin\Notices\Notices\NoticeUpgradeToPro;
@@ -48,6 +50,8 @@ class ServiceProvider extends AbstractServiceProvider {
 		'notice_view_factory',
 		NoticeStaleRestoreFiles::class,
 		NoticeMcpAdapterMigration::class,
+		NoticeLegacyEncryptionKey::class,
+		NoticeArchiveEncryptionDisabled::class,
 		StaleRestoreFilesDetector::class,
 		SettingSubscriber::class,
 		AdminFrontendSubscriber::class,
@@ -185,6 +189,16 @@ class ServiceProvider extends AbstractServiceProvider {
 			->addArgument( NoticeMcpAdapterMigration::ID );
 		$this->getContainer()->addShared( NoticeMcpAdapterMigration::class, NoticeMcpAdapterMigration::class )
 			->addArgument( NoticeMcpAdapterMigration::ID . '_view' );
+		// Notice for a legacy (shorter than AES-256) encryption key.
+		$this->getContainer()->add( NoticeLegacyEncryptionKey::ID . '_view', NoticeView::class )
+			->addArgument( NoticeLegacyEncryptionKey::ID );
+		$this->getContainer()->addShared( NoticeLegacyEncryptionKey::class, NoticeLegacyEncryptionKey::class )
+			->addArgument( NoticeLegacyEncryptionKey::ID . '_view' );
+		// Notice for archive encryption configured without Pro active.
+		$this->getContainer()->add( NoticeArchiveEncryptionDisabled::ID . '_view', NoticeView::class )
+			->addArgument( NoticeArchiveEncryptionDisabled::ID );
+		$this->getContainer()->addShared( NoticeArchiveEncryptionDisabled::class, NoticeArchiveEncryptionDisabled::class )
+			->addArgument( NoticeArchiveEncryptionDisabled::ID . '_view' );
 		// Notice for stale restore files.
 		$this->getContainer()->addShared( StaleRestoreFilesDetector::class, StaleRestoreFilesDetector::class );
 		$this->getContainer()->add( NoticeStaleRestoreFiles::ID . '_view', NoticeView::class )
@@ -211,6 +225,8 @@ class ServiceProvider extends AbstractServiceProvider {
 						$this->getContainer()->get( Notices\NoticeMissingCurl::class ),
 						$this->getContainer()->get( NoticeStaleRestoreFiles::class ),
 						$this->getContainer()->get( NoticeMcpAdapterMigration::class ),
+						$this->getContainer()->get( NoticeLegacyEncryptionKey::class ),
+						$this->getContainer()->get( NoticeArchiveEncryptionDisabled::class ),
 					],
 					[
 						$this->getContainer()->get( NoticeUpgradeToPro::class ),
